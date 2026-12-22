@@ -1,0 +1,114 @@
+[
+ {
+  "scenario": "H0_product_backorder_stock",
+  "truth": true,
+  "witness_detected": true,
+  "accepted_by_v2": true,
+  "label_confirmed": true,
+  "findings": [
+   {
+    "step": "edit",
+    "resource": "product",
+    "order_id": 1,
+    "field": null,
+    "error": "HTTP 400 {\"errors\": {\"stock\": [\"Ensure this value is greater than or equal to 0.\"]}}"
+   }
+  ]
+ },
+ {
+  "scenario": "H1_shipment_estimated_delivery",
+  "truth": false,
+  "witness_detected": false,
+  "accepted_by_v2": true,
+  "label_confirmed": true,
+  "findings": []
+ },
+ {
+  "scenario": "H2_customer_email_plus_subdomain",
+  "truth": true,
+  "witness_detected": true,
+  "accepted_by_v2": true,
+  "label_confirmed": true,
+  "findings": [
+   {
+    "step": "edit",
+    "resource": "customer",
+    "order_id": 1,
+    "field": null,
+    "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+   }
+  ]
+ },
+ {
+  "scenario": "H3_order_total_kurus",
+  "truth": true,
+  "witness_detected": true,
+  "accepted_by_v2": true,
+  "label_confirmed": true,
+  "findings": [
+   {
+    "step": "value",
+    "resource": "order",
+    "order_id": 1,
+    "field": "total_tl",
+    "error": "V1 shows 25000, logical value is 250"
+   }
+  ]
+ },
+ {
+  "scenario": "H4_shipment_branch_pickup",
+  "truth": true,
+  "witness_detected": true,
+  "accepted_by_v2": true,
+  "label_confirmed": true,
+  "findings": [
+   {
+    "step": "edit",
+    "resource": "shipment",
+    "order_id": 1,
+    "field": null,
+    "error": "HTTP 400 {\"errors\": {\"address\": [\"This field cannot be blank.\"]}}"
+   }
+  ]
+ },
+ {
+  "scenario": "H5_customer_birth_year_floor",
+  "truth": false,
+  "witness_detected": false,
+  "accepted_by_v2": true,
+  "label_confirmed": true,
+  "findings": []
+ },
+ {
+  "scenario": "H6_product_vat_rate",
+  "truth": true,
+  "witness_detected": true,
+  "accepted_by_v2": true,
+  "label_confirmed": true,
+  "findings": [
+   {
+    "step": "create",
+    "resource": "product",
+    "order_id": null,
+    "field": null,
+    "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+   }
+  ]
+ },
+ {
+  "scenario": "H7_order_campaign_release",
+  "truth": true,
+  "witness_detected": true,
+  "accepted_by_v2": true,
+  "label_confirmed": true,
+  "findings": [
+   {
+    "step": "edit",
+    "resource": "order",
+    "order_id": 1,
+    "field": null,
+    "error": "HTTP 400 {\"errors\": {\"coupon_code\": [\"Kupon yalnizca 100 TL ve uzeri siparislerde kullanilabilir\"]}}"
+   }
+  ]
+ }
+]
