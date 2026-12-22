@@ -1,4 +1,4 @@
-# Measurement results (2026-11-17)
+# Measurement results (2026-12-22)
 
 Testbed: Django 5.2 order app, PostgreSQL 16, 8 seeded V2 changes (7 rollback-incompatible, 1 safe control).
 Ground truth confirmed for every scenario with a witness input (results/ground_truth.json).
@@ -43,26 +43,47 @@ R is counted as detected when the majority of seeds detect the problem.
 
 R summary: detected (majority) 7/7, false positive 0, mean per-seed detection rate on incompatible scenarios 96%, control scenario flagged in 0/10 seeds, total time 680 s.
 
-## Method P: change-aware data generation (proposed)
+## Method P1: change-aware data generation, original rules (frozen before the extended testbed)
 
 Deterministic: one run per scenario. Inputs are generated only for the elements whose digest changed.
 
 | Scenario | Incompatible | Change types found | Inputs generated | First detecting input | Detected | Rejected by V2 | Analysis (s) | Total (s) |
 |---|---|---|---|---|---|---|---|---|
-| S0_safe_add_nullable | no | code_change, structural_add_nullable | 2 | - | no | 0 | 2.5 | 7.3 |
-| S1_enum_new_value | **yes** | value_range_choices | 1 | 1 | **yes** | 0 | 2.5 | 7.4 |
-| S2_nullable_address | **yes** | code_change, null_absent | 3 | 1 | **yes** | 0 | 2.6 | 7.5 |
-| S3_phone_e164 | **yes** | code_change, format | 2 | 1 | **yes** | 0 | 2.9 | 7.8 |
-| S4_amount_in_kurus | **yes** | code_change | 1 | 1 | **yes** | 0 | 2.7 | 7.8 |
-| S5_coupon_longer | **yes** | value_range_length | 2 | 1 | **yes** | 0 | 2.8 | 8.1 |
-| S6_currency_not_null | **yes** | code_change, structural_add_not_null | 2 | 1 | **yes** | 0 | 2.5 | 7.8 |
-| S7_rename_note | **yes** | code_change, structural_add_not_null, structural_remove | 1 | 1 | **yes** | 0 | 1.9 | 6.2 |
+| S0_safe_add_nullable | no | code_change, structural_add_nullable | 2 | - | no | 0 | 2.7 | 7.5 |
+| S1_enum_new_value | **yes** | value_range_choices | 1 | 1 | **yes** | 0 | 2.7 | 7.1 |
+| S2_nullable_address | **yes** | code_change, null_absent | 3 | 1 | **yes** | 0 | 2.7 | 7.2 |
+| S3_phone_e164 | **yes** | code_change, format | 2 | 1 | **yes** | 0 | 2.9 | 7.6 |
+| S4_amount_in_kurus | **yes** | code_change | 1 | 1 | **yes** | 0 | 2.7 | 7.0 |
+| S5_coupon_longer | **yes** | value_range_length | 2 | 1 | **yes** | 0 | 2.6 | 7.0 |
+| S6_currency_not_null | **yes** | code_change, structural_add_not_null | 2 | 1 | **yes** | 0 | 2.6 | 7.1 |
+| S7_rename_note | **yes** | code_change, structural_add_not_null, structural_remove | 1 | 1 | **yes** | 0 | 2.1 | 6.0 |
 
-P summary: detected 7/7, false positive 0, inputs written by V2 per scenario 1-3 (total 14), mean first detecting input (detected scenarios) 1.0, total time 60 s.
+P1 summary: detected 7/7, false positive 0, inputs written by V2 per scenario 1-3 (total 14), mean first detecting input (detected scenarios) 1.0, total time 56 s.
 
-Manifest integrity (Merkle tree, RFC 6962 hashing; Ed25519 signature): leaves per version 13-15, changed leaves per scenario 1-4, inclusion proof length 3-4 hashes, all proofs verified: True, modified manifest rejected 8/8, modified signature rejected 8/8, mean sign 0.23 ms and verify 0.26 ms per scenario (two manifests).
+Manifest integrity (Merkle tree, RFC 6962 hashing; Ed25519 signature): leaves per version 13-15, changed leaves per scenario 1-4, inclusion proof length 3-4 hashes, all proofs verified: True, modified manifest rejected 8/8, modified signature rejected 8/8, mean sign 0.22 ms and verify 0.28 ms per scenario (two manifests).
 
-Ablation (P without tracking service/view code, contract fields only): detected 6/7, missed: S4_amount_in_kurus, false positive: none.
+Ablation (P1 without tracking service/view code, contract fields only): detected 6/7, missed: S4_amount_in_kurus, false positive: none.
+
+## Method P2: change-aware data generation with numeric-range and code-rule rules
+
+Deterministic: one run per scenario. Inputs are generated only for the elements whose digest changed.
+
+| Scenario | Incompatible | Change types found | Inputs generated | First detecting input | Detected | Rejected by V2 | Analysis (s) | Total (s) |
+|---|---|---|---|---|---|---|---|---|
+| S0_safe_add_nullable | no | code_change, structural_add_nullable | 2 | - | no | 0 | 2.9 | 7.6 |
+| S1_enum_new_value | **yes** | value_range_choices | 1 | 1 | **yes** | 0 | 2.9 | 7.9 |
+| S2_nullable_address | **yes** | code_change, null_absent | 3 | 1 | **yes** | 0 | 2.8 | 7.6 |
+| S3_phone_e164 | **yes** | code_change, format | 2 | 1 | **yes** | 0 | 3.0 | 7.5 |
+| S4_amount_in_kurus | **yes** | code_change | 1 | 1 | **yes** | 0 | 2.7 | 7.1 |
+| S5_coupon_longer | **yes** | value_range_length | 2 | 1 | **yes** | 0 | 2.7 | 7.3 |
+| S6_currency_not_null | **yes** | code_change, structural_add_not_null | 2 | 1 | **yes** | 0 | 2.7 | 7.2 |
+| S7_rename_note | **yes** | code_change, structural_add_not_null, structural_remove | 1 | 1 | **yes** | 0 | 2.5 | 6.6 |
+
+P2 summary: detected 7/7, false positive 0, inputs written by V2 per scenario 1-3 (total 14), mean first detecting input (detected scenarios) 1.0, total time 59 s.
+
+Manifest integrity (Merkle tree, RFC 6962 hashing; Ed25519 signature): leaves per version 13-15, changed leaves per scenario 1-4, inclusion proof length 3-4 hashes, all proofs verified: True, modified manifest rejected 8/8, modified signature rejected 8/8, mean sign 0.22 ms and verify 0.29 ms per scenario (two manifests).
+
+Ablation (P2 without tracking service/view code, contract fields only): detected 6/7, missed: S4_amount_in_kurus, false positive: none.
 
 ## Method B': django-test-migrations (existing tool, used as designed)
 
@@ -92,6 +113,7 @@ Sanity check (witness input added to the V2 data, not a method result): detected
 | B' django-test-migrations | 0/7 | 0 | 3 | yes | 27 |
 | C = A + B | 6/7 | 0 | 3 | yes | 49 |
 | R random (20 inputs x 10 seeds) | 7/7 | 0 | 20 | no | 680 |
-| P change-aware | 7/7 | 0 | 1-3 | yes | 60 |
+| P1 change-aware (original rules) | 7/7 | 0 | 1-3 | yes | 56 |
+| P2 change-aware | 7/7 | 0 | 1-3 | yes | 59 |
 
 Missed even by C: S1_enum_new_value

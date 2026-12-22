@@ -1,0 +1,686 @@
+[
+ {
+  "scenario": "S0_safe_add_nullable",
+  "category": "control",
+  "truth": false,
+  "p_version": 2,
+  "P_detected": false,
+  "changes": [
+   {
+    "field": "gift_message",
+    "type": "structural_add_nullable",
+    "descriptor": {
+     "blank": true,
+     "choices": null,
+     "column": "gift_message",
+     "db_default": false,
+     "max_length": null,
+     "max_value": null,
+     "min_value": null,
+     "null": true,
+     "python_default": false,
+     "regex": [],
+     "type": "TextField"
+    }
+   },
+   {
+    "field": null,
+    "type": "code_change",
+    "files": [
+     "orders/services.py"
+    ]
+   }
+  ],
+  "change_types": [
+   "code_change",
+   "structural_add_nullable"
+  ],
+  "new_migrations": [
+   "orders/migrations/0002_order_gift_message.py"
+  ],
+  "manifest_v1": "0d41ceb74edb6106618e16a52d6203b66576dd8db0a1cdd498fad52cb1aa70e8",
+  "manifest_v2": "b7de58718c3077f69738938b7c3bf5b2901e013f6e6c05120ff2e352642c0981",
+  "integrity": {
+   "leaves_v1": 13,
+   "leaves_v2": 15,
+   "root_v1": "af7e82a35ab931410048d953e857927df8557656e4442383fb4183899f2f0783",
+   "root_v2": "e63ec4152865cd4dab43ea87858bb201ef48bbf07861aaab4b3f7e414f73745e",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_order_gift_message.py",
+    "artifact:orders/models.py",
+    "artifact:orders/services.py",
+    "field:gift_message"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.37,
+   "ms_verify": 0.26
+  },
+  "inputs_generated": 2,
+  "why": [
+   "gift_message: new field with a value",
+   "gift_message: new field absent"
+  ],
+  "first_detecting_input": null,
+  "finding_steps": [],
+  "findings": [],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 2.85,
+  "seconds": 7.58
+ },
+ {
+  "scenario": "S1_enum_new_value",
+  "category": "value_range",
+  "truth": true,
+  "p_version": 2,
+  "P_detected": true,
+  "changes": [
+   {
+    "field": "status",
+    "type": "value_range_choices",
+    "values": [
+     "partially_shipped"
+    ]
+   }
+  ],
+  "change_types": [
+   "value_range_choices"
+  ],
+  "new_migrations": [
+   "orders/migrations/0002_alter_order_status.py"
+  ],
+  "manifest_v1": "0d41ceb74edb6106618e16a52d6203b66576dd8db0a1cdd498fad52cb1aa70e8",
+  "manifest_v2": "96750649486091180eef09f943c9e6752faab7c99c700870309beadc2cf70dbe",
+  "integrity": {
+   "leaves_v1": 13,
+   "leaves_v2": 14,
+   "root_v1": "af7e82a35ab931410048d953e857927df8557656e4442383fb4183899f2f0783",
+   "root_v2": "40a158c26afee0042d5c339224ce54be517bfa22c9240202ee8c62d949387ab3",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_alter_order_status.py",
+    "artifact:orders/models.py",
+    "field:status"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    4,
+    4,
+    3
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.19,
+   "ms_verify": 0.22
+  },
+  "inputs_generated": 1,
+  "why": [
+   "status: value 'partially_shipped' unknown to V1"
+  ],
+  "first_detecting_input": 1,
+  "finding_steps": [
+   "list",
+   "read"
+  ],
+  "findings": [
+   {
+    "step": "list",
+    "order_id": null,
+    "field": null,
+    "error": "KeyError: 'partially_shipped'"
+   },
+   {
+    "step": "read",
+    "order_id": 4,
+    "field": null,
+    "error": "KeyError: 'partially_shipped'"
+   }
+  ],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 2.88,
+  "seconds": 7.94
+ },
+ {
+  "scenario": "S2_nullable_address",
+  "category": "null_absent",
+  "truth": true,
+  "p_version": 2,
+  "P_detected": true,
+  "changes": [
+   {
+    "field": "shipping_address",
+    "type": "null_absent"
+   },
+   {
+    "field": null,
+    "type": "code_change",
+    "files": [
+     "orders/services.py"
+    ]
+   }
+  ],
+  "change_types": [
+   "code_change",
+   "null_absent"
+  ],
+  "new_migrations": [
+   "orders/migrations/0002_alter_order_shipping_address.py"
+  ],
+  "manifest_v1": "0d41ceb74edb6106618e16a52d6203b66576dd8db0a1cdd498fad52cb1aa70e8",
+  "manifest_v2": "f72d773c33afb28fd1343da513ff978e5818a60d4a67af6e7dc07898c223ecd9",
+  "integrity": {
+   "leaves_v1": 13,
+   "leaves_v2": 14,
+   "root_v1": "af7e82a35ab931410048d953e857927df8557656e4442383fb4183899f2f0783",
+   "root_v2": "5f63a4f03e95e23aa92e0eed0f4d845398014547260844ad3d55e67128ef2c88",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_alter_order_shipping_address.py",
+    "artifact:orders/models.py",
+    "artifact:orders/services.py",
+    "field:shipping_address"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.19,
+   "ms_verify": 0.24
+  },
+  "inputs_generated": 3,
+  "why": [
+   "shipping_address: null",
+   "shipping_address: absent",
+   "code_change (orders/services.py): typical record with non-zero values"
+  ],
+  "first_detecting_input": 1,
+  "finding_steps": [
+   "list",
+   "read"
+  ],
+  "findings": [
+   {
+    "step": "list",
+    "order_id": null,
+    "field": null,
+    "error": "AttributeError: 'NoneType' object has no attribute 'upper'"
+   },
+   {
+    "step": "read",
+    "order_id": 4,
+    "field": null,
+    "error": "AttributeError: 'NoneType' object has no attribute 'upper'"
+   },
+   {
+    "step": "read",
+    "order_id": 5,
+    "field": null,
+    "error": "AttributeError: 'NoneType' object has no attribute 'upper'"
+   }
+  ],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 2.78,
+  "seconds": 7.56
+ },
+ {
+  "scenario": "S3_phone_e164",
+  "category": "format_requirement",
+  "truth": true,
+  "p_version": 2,
+  "P_detected": true,
+  "changes": [
+   {
+    "field": "phone",
+    "type": "format",
+    "v1": [
+     "^05\\d{9}$"
+    ],
+    "v2": [
+     "^\\+905\\d{9}$"
+    ]
+   },
+   {
+    "field": null,
+    "type": "code_change",
+    "files": [
+     "orders/services.py"
+    ]
+   }
+  ],
+  "change_types": [
+   "code_change",
+   "format"
+  ],
+  "new_migrations": [
+   "orders/migrations/0002_alter_order_phone.py"
+  ],
+  "manifest_v1": "0d41ceb74edb6106618e16a52d6203b66576dd8db0a1cdd498fad52cb1aa70e8",
+  "manifest_v2": "455724ab521f5e2c87219886e2a11df15a0e4576a3bdb53d3cc44a976061a284",
+  "integrity": {
+   "leaves_v1": 13,
+   "leaves_v2": 14,
+   "root_v1": "af7e82a35ab931410048d953e857927df8557656e4442383fb4183899f2f0783",
+   "root_v2": "989f0a8aaca67fc3799d7a53cb7e850bf43741a53413f8f6b53c3c4c34defbe6",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_alter_order_phone.py",
+    "artifact:orders/models.py",
+    "artifact:orders/services.py",
+    "field:phone"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.2,
+   "ms_verify": 0.39
+  },
+  "inputs_generated": 2,
+  "why": [
+   "phone: V2 format '+905000000000' rejected by V1 format",
+   "code_change (orders/services.py): typical record with non-zero values"
+  ],
+  "first_detecting_input": 1,
+  "finding_steps": [
+   "edit",
+   "value"
+  ],
+  "findings": [
+   {
+    "step": "edit",
+    "order_id": 4,
+    "field": null,
+    "error": "HTTP 400 {\"errors\": {\"phone\": [\"Telefon 05XXXXXXXXX formatinda olmali\"]}}"
+   },
+   {
+    "step": "value",
+    "order_id": 5,
+    "field": "phone",
+    "error": "V1 shows '+905321112233', logical value is '05321112233'"
+   },
+   {
+    "step": "edit",
+    "order_id": 5,
+    "field": null,
+    "error": "HTTP 400 {\"errors\": {\"phone\": [\"Telefon 05XXXXXXXXX formatinda olmali\"]}}"
+   }
+  ],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 3.0,
+  "seconds": 7.46
+ },
+ {
+  "scenario": "S4_amount_in_kurus",
+  "category": "semantic",
+  "truth": true,
+  "p_version": 2,
+  "P_detected": true,
+  "changes": [
+   {
+    "field": null,
+    "type": "code_change",
+    "files": [
+     "orders/services.py"
+    ]
+   }
+  ],
+  "change_types": [
+   "code_change"
+  ],
+  "new_migrations": [],
+  "manifest_v1": "0d41ceb74edb6106618e16a52d6203b66576dd8db0a1cdd498fad52cb1aa70e8",
+  "manifest_v2": "99ba4bbabbafaf51ea3d653a87ef841baa39b269bdc232e1c30914198aa47c01",
+  "integrity": {
+   "leaves_v1": 13,
+   "leaves_v2": 13,
+   "root_v1": "af7e82a35ab931410048d953e857927df8557656e4442383fb4183899f2f0783",
+   "root_v2": "4367fa6dbfdbdb73f3ee588135f34025a105f40a671c238e7eae2adb137e6ed2",
+   "changed_leaves": [
+    "artifact:orders/services.py"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    4
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.22,
+   "ms_verify": 0.51
+  },
+  "inputs_generated": 1,
+  "why": [
+   "code_change (orders/services.py): typical record with non-zero values"
+  ],
+  "first_detecting_input": 1,
+  "finding_steps": [
+   "value"
+  ],
+  "findings": [
+   {
+    "step": "value",
+    "order_id": 4,
+    "field": "total_tl",
+    "error": "V1 shows 25000, logical value is 250"
+   }
+  ],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 2.69,
+  "seconds": 7.06
+ },
+ {
+  "scenario": "S5_coupon_longer",
+  "category": "value_range",
+  "truth": true,
+  "p_version": 2,
+  "P_detected": true,
+  "changes": [
+   {
+    "field": "coupon_code",
+    "type": "value_range_length",
+    "v1_max": 10,
+    "v2_max": 32
+   }
+  ],
+  "change_types": [
+   "value_range_length"
+  ],
+  "new_migrations": [
+   "orders/migrations/0002_alter_order_coupon_code.py"
+  ],
+  "manifest_v1": "0d41ceb74edb6106618e16a52d6203b66576dd8db0a1cdd498fad52cb1aa70e8",
+  "manifest_v2": "05ead0fb9520845f65f3f9d394e8cf1b18105516cdff97480b7c9fd39dda1e83",
+  "integrity": {
+   "leaves_v1": 13,
+   "leaves_v2": 14,
+   "root_v1": "af7e82a35ab931410048d953e857927df8557656e4442383fb4183899f2f0783",
+   "root_v2": "8668606279d94abe839b174a77958f8c9e0534b1088e67417c9955c78f558bf6",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_alter_order_coupon_code.py",
+    "artifact:orders/models.py",
+    "field:coupon_code"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    4,
+    4,
+    4
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.2,
+   "ms_verify": 0.26
+  },
+  "inputs_generated": 2,
+  "why": [
+   "coupon_code: length 11 > V1 limit 10",
+   "coupon_code: maximum V2 length 32"
+  ],
+  "first_detecting_input": 1,
+  "finding_steps": [
+   "edit"
+  ],
+  "findings": [
+   {
+    "step": "edit",
+    "order_id": 4,
+    "field": null,
+    "error": "HTTP 400 {\"errors\": {\"coupon_code\": [\"Ensure this value has at most 10 characters (it has 11).\"]}}"
+   },
+   {
+    "step": "edit",
+    "order_id": 5,
+    "field": null,
+    "error": "HTTP 400 {\"errors\": {\"coupon_code\": [\"Ensure this value has at most 10 characters (it has 32).\"]}}"
+   }
+  ],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 2.71,
+  "seconds": 7.29
+ },
+ {
+  "scenario": "S6_currency_not_null",
+  "category": "schema_structure",
+  "truth": true,
+  "p_version": 2,
+  "P_detected": true,
+  "changes": [
+   {
+    "field": "currency",
+    "type": "structural_add_not_null",
+    "descriptor": {
+     "blank": false,
+     "choices": null,
+     "column": "currency",
+     "db_default": false,
+     "max_length": 3,
+     "max_value": null,
+     "min_value": null,
+     "null": false,
+     "python_default": true,
+     "regex": [],
+     "type": "CharField"
+    }
+   },
+   {
+    "field": null,
+    "type": "code_change",
+    "files": [
+     "orders/services.py"
+    ]
+   }
+  ],
+  "change_types": [
+   "code_change",
+   "structural_add_not_null"
+  ],
+  "new_migrations": [
+   "orders/migrations/0002_order_currency.py"
+  ],
+  "manifest_v1": "0d41ceb74edb6106618e16a52d6203b66576dd8db0a1cdd498fad52cb1aa70e8",
+  "manifest_v2": "2ca921e1f60e3368a1088968703ba1f5340f1f5f98a4a5c3690723c061c98d43",
+  "integrity": {
+   "leaves_v1": 13,
+   "leaves_v2": 15,
+   "root_v1": "af7e82a35ab931410048d953e857927df8557656e4442383fb4183899f2f0783",
+   "root_v2": "652c9b0ad5314f7ed1231546ca32dd677d398612dd1254e3d13f0c8d62097327",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_order_currency.py",
+    "artifact:orders/models.py",
+    "artifact:orders/services.py",
+    "field:currency"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.21,
+   "ms_verify": 0.26
+  },
+  "inputs_generated": 2,
+  "why": [
+   "currency: new field with a value",
+   "currency: new field absent"
+  ],
+  "first_detecting_input": 1,
+  "finding_steps": [
+   "create"
+  ],
+  "findings": [
+   {
+    "step": "create",
+    "order_id": null,
+    "field": null,
+    "error": "IntegrityError: null value in column \"currency\" of relation \"orders_order\" violates not-null constraint"
+   }
+  ],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 2.66,
+  "seconds": 7.24
+ },
+ {
+  "scenario": "S7_rename_note",
+  "category": "schema_structure",
+  "truth": true,
+  "p_version": 2,
+  "P_detected": true,
+  "changes": [
+   {
+    "field": "customer_note",
+    "type": "structural_add_not_null",
+    "descriptor": {
+     "blank": true,
+     "choices": null,
+     "column": "customer_note",
+     "db_default": false,
+     "max_length": null,
+     "max_value": null,
+     "min_value": null,
+     "null": false,
+     "python_default": true,
+     "regex": [],
+     "type": "TextField"
+    }
+   },
+   {
+    "field": "note",
+    "type": "structural_remove"
+   },
+   {
+    "field": null,
+    "type": "code_change",
+    "files": [
+     "orders/services.py"
+    ]
+   }
+  ],
+  "change_types": [
+   "code_change",
+   "structural_add_not_null",
+   "structural_remove"
+  ],
+  "new_migrations": [
+   "orders/migrations/0002_rename_note.py"
+  ],
+  "manifest_v1": "0d41ceb74edb6106618e16a52d6203b66576dd8db0a1cdd498fad52cb1aa70e8",
+  "manifest_v2": "ffe49f5ac501acfe478e1846aaba9b3852f0eb9e424174a78df5b373a89aa60a",
+  "integrity": {
+   "leaves_v1": 13,
+   "leaves_v2": 14,
+   "root_v1": "af7e82a35ab931410048d953e857927df8557656e4442383fb4183899f2f0783",
+   "root_v2": "f44ef3e62da7a5ef66117a3b7fadb728cc00e041f92efed85483ebc73db76622",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_rename_note.py",
+    "artifact:orders/models.py",
+    "artifact:orders/services.py",
+    "field:customer_note"
+   ],
+   "removed_leaves": [
+    "field:note"
+   ],
+   "proof_hashes": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.19,
+   "ms_verify": 0.22
+  },
+  "inputs_generated": 1,
+  "why": [
+   "customer_note: new field (not in API), typical record"
+  ],
+  "first_detecting_input": 1,
+  "finding_steps": [
+   "create",
+   "list",
+   "read"
+  ],
+  "findings": [
+   {
+    "step": "list",
+    "order_id": null,
+    "field": null,
+    "error": "ProgrammingError: column orders_order.note does not exist"
+   },
+   {
+    "step": "read",
+    "order_id": 1,
+    "field": null,
+    "error": "ProgrammingError: column orders_order.note does not exist"
+   },
+   {
+    "step": "read",
+    "order_id": 2,
+    "field": null,
+    "error": "ProgrammingError: column orders_order.note does not exist"
+   },
+   {
+    "step": "read",
+    "order_id": 3,
+    "field": null,
+    "error": "ProgrammingError: column orders_order.note does not exist"
+   },
+   {
+    "step": "read",
+    "order_id": 4,
+    "field": null,
+    "error": "ProgrammingError: column orders_order.note does not exist"
+   },
+   {
+    "step": "create",
+    "order_id": null,
+    "field": null,
+    "error": "ProgrammingError: column \"note\" of relation \"orders_order\" does not exist"
+   }
+  ],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 2.55,
+  "seconds": 6.58
+ }
+]

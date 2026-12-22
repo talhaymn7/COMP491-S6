@@ -3,6 +3,7 @@
   "scenario": "S0_safe_add_nullable",
   "category": "control",
   "truth": false,
+  "p_version": 1,
   "P_detected": false,
   "changes": [
    {
@@ -19,17 +20,9 @@
      "regex": [],
      "type": "TextField"
     }
-   },
-   {
-    "field": null,
-    "type": "code_change",
-    "files": [
-     "orders/services.py"
-    ]
    }
   ],
   "change_types": [
-   "code_change",
    "structural_add_nullable"
   ],
   "new_migrations": [
@@ -60,8 +53,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.35,
-   "ms_verify": 0.27
+   "ms_sign": 0.3,
+   "ms_verify": 0.25
   },
   "inputs_generated": 2,
   "why": [
@@ -72,13 +65,14 @@
   "finding_steps": [],
   "findings": [],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.48,
-  "seconds": 7.3
+  "seconds_analysis": 2.77,
+  "seconds": 7.18
  },
  {
   "scenario": "S1_enum_new_value",
   "category": "value_range",
   "truth": true,
+  "p_version": 1,
   "P_detected": true,
   "changes": [
    {
@@ -118,8 +112,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.18,
-   "ms_verify": 0.29
+   "ms_sign": 0.23,
+   "ms_verify": 0.25
   },
   "inputs_generated": 1,
   "why": [
@@ -145,29 +139,22 @@
    }
   ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.54,
-  "seconds": 7.4
+  "seconds_analysis": 2.58,
+  "seconds": 6.99
  },
  {
   "scenario": "S2_nullable_address",
   "category": "null_absent",
   "truth": true,
+  "p_version": 1,
   "P_detected": true,
   "changes": [
    {
     "field": "shipping_address",
     "type": "null_absent"
-   },
-   {
-    "field": null,
-    "type": "code_change",
-    "files": [
-     "orders/services.py"
-    ]
    }
   ],
   "change_types": [
-   "code_change",
    "null_absent"
   ],
   "new_migrations": [
@@ -198,14 +185,13 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.19,
-   "ms_verify": 0.24
+   "ms_sign": 0.2,
+   "ms_verify": 0.25
   },
-  "inputs_generated": 3,
+  "inputs_generated": 2,
   "why": [
    "shipping_address: null",
-   "shipping_address: absent",
-   "code_change (orders/services.py): typical record with non-zero values"
+   "shipping_address: absent"
   ],
   "first_detecting_input": 1,
   "finding_steps": [
@@ -233,13 +219,14 @@
    }
   ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.56,
-  "seconds": 7.48
+  "seconds_analysis": 2.59,
+  "seconds": 6.99
  },
  {
   "scenario": "S3_phone_e164",
   "category": "format_requirement",
   "truth": true,
+  "p_version": 1,
   "P_detected": true,
   "changes": [
    {
@@ -251,17 +238,9 @@
     "v2": [
      "^\\+905\\d{9}$"
     ]
-   },
-   {
-    "field": null,
-    "type": "code_change",
-    "files": [
-     "orders/services.py"
-    ]
    }
   ],
   "change_types": [
-   "code_change",
    "format"
   ],
   "new_migrations": [
@@ -292,18 +271,16 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.19,
+   "ms_sign": 0.2,
    "ms_verify": 0.23
   },
-  "inputs_generated": 2,
+  "inputs_generated": 1,
   "why": [
-   "phone: V2 format '+905000000000' rejected by V1 format",
-   "code_change (orders/services.py): typical record with non-zero values"
+   "phone: V2 format '+905000000000' rejected by V1 format"
   ],
   "first_detecting_input": 1,
   "finding_steps": [
-   "edit",
-   "value"
+   "edit"
   ],
   "findings": [
    {
@@ -311,41 +288,20 @@
     "order_id": 4,
     "field": null,
     "error": "HTTP 400 {\"errors\": {\"phone\": [\"Telefon 05XXXXXXXXX formatinda olmali\"]}}"
-   },
-   {
-    "step": "value",
-    "order_id": 5,
-    "field": "phone",
-    "error": "V1 shows '+905321112233', logical value is '05321112233'"
-   },
-   {
-    "step": "edit",
-    "order_id": 5,
-    "field": null,
-    "error": "HTTP 400 {\"errors\": {\"phone\": [\"Telefon 05XXXXXXXXX formatinda olmali\"]}}"
    }
   ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.89,
-  "seconds": 7.8
+  "seconds_analysis": 2.95,
+  "seconds": 7.37
  },
  {
   "scenario": "S4_amount_in_kurus",
   "category": "semantic",
   "truth": true,
-  "P_detected": true,
-  "changes": [
-   {
-    "field": null,
-    "type": "code_change",
-    "files": [
-     "orders/services.py"
-    ]
-   }
-  ],
-  "change_types": [
-   "code_change"
-  ],
+  "p_version": 1,
+  "P_detected": false,
+  "changes": [],
+  "change_types": [],
   "new_migrations": [],
   "manifest_v1": "2a275e7c872835d4b0473f3cc659d112ebf70243efdf2e86853c26774e72a757",
   "manifest_v2": "c7096ee9eb35fd95642b77ab5f4ad788f4762dd6eb2a7794a622695c5ec91080",
@@ -367,32 +323,22 @@
     "modified_signature_rejected": true
    },
    "ms_sign": 0.22,
-   "ms_verify": 0.26
+   "ms_verify": 0.44
   },
-  "inputs_generated": 1,
-  "why": [
-   "code_change (orders/services.py): typical record with non-zero values"
-  ],
-  "first_detecting_input": 1,
-  "finding_steps": [
-   "value"
-  ],
-  "findings": [
-   {
-    "step": "value",
-    "order_id": 4,
-    "field": "total_tl",
-    "error": "V1 shows 25000, logical value is 250"
-   }
-  ],
+  "inputs_generated": 0,
+  "why": [],
+  "first_detecting_input": null,
+  "finding_steps": [],
+  "findings": [],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.68,
-  "seconds": 7.76
+  "seconds_analysis": 2.58,
+  "seconds": 7.07
  },
  {
   "scenario": "S5_coupon_longer",
   "category": "value_range",
   "truth": true,
+  "p_version": 1,
   "P_detected": true,
   "changes": [
    {
@@ -431,8 +377,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.24,
-   "ms_verify": 0.27
+   "ms_sign": 0.2,
+   "ms_verify": 0.23
   },
   "inputs_generated": 2,
   "why": [
@@ -458,13 +404,14 @@
    }
   ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.79,
-  "seconds": 8.06
+  "seconds_analysis": 2.56,
+  "seconds": 7.02
  },
  {
   "scenario": "S6_currency_not_null",
   "category": "schema_structure",
   "truth": true,
+  "p_version": 1,
   "P_detected": true,
   "changes": [
    {
@@ -481,17 +428,9 @@
      "regex": [],
      "type": "CharField"
     }
-   },
-   {
-    "field": null,
-    "type": "code_change",
-    "files": [
-     "orders/services.py"
-    ]
    }
   ],
   "change_types": [
-   "code_change",
    "structural_add_not_null"
   ],
   "new_migrations": [
@@ -522,8 +461,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.22,
-   "ms_verify": 0.24
+   "ms_sign": 0.19,
+   "ms_verify": 0.22
   },
   "inputs_generated": 2,
   "why": [
@@ -543,13 +482,14 @@
    }
   ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.45,
-  "seconds": 7.84
+  "seconds_analysis": 2.54,
+  "seconds": 6.94
  },
  {
   "scenario": "S7_rename_note",
   "category": "schema_structure",
   "truth": true,
+  "p_version": 1,
   "P_detected": true,
   "changes": [
    {
@@ -570,17 +510,9 @@
    {
     "field": "note",
     "type": "structural_remove"
-   },
-   {
-    "field": null,
-    "type": "code_change",
-    "files": [
-     "orders/services.py"
-    ]
    }
   ],
   "change_types": [
-   "code_change",
    "structural_add_not_null",
    "structural_remove"
   ],
@@ -614,7 +546,7 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.23,
+   "ms_sign": 0.25,
    "ms_verify": 0.24
   },
   "inputs_generated": 1,
@@ -666,7 +598,7 @@
    }
   ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 1.89,
-  "seconds": 6.24
+  "seconds_analysis": 2.13,
+  "seconds": 7.04
  }
 ]

@@ -3,6 +3,7 @@
   "scenario": "X0_product_barcode",
   "category": "control",
   "truth": false,
+  "p_version": 2,
   "P_detected": false,
   "changes": [
    {
@@ -14,6 +15,8 @@
      "column": "barcode",
      "db_default": false,
      "max_length": 13,
+     "max_value": null,
+     "min_value": null,
      "null": true,
      "python_default": false,
      "regex": [],
@@ -27,13 +30,13 @@
   "new_migrations": [
    "orders/migrations/0002_product_barcode.py"
   ],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "ba205cc8b093a8fa2a1e4f31223ca41a0113b2f079cb63ee815118a5e2a07447",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "e20627a3f0b5a85dbb9253813e52513a927ce765ef7b30f94c2bc4f440b2f995",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 39,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "2e6be44cfedc13b3da55acb4f422e28d3fef1d091394c308ab03affbd31cecc3",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "d558aacc54bf444ccb3882611433e6efc8a5509b0f9d1f0c0ea055c994f15248",
    "changed_leaves": [
     "artifact:orders/migrations/0002_product_barcode.py",
     "artifact:orders/models.py",
@@ -52,8 +55,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.38,
-   "ms_verify": 0.31
+   "ms_sign": 0.39,
+   "ms_verify": 0.35
   },
   "inputs_generated": 2,
   "why": [
@@ -64,13 +67,14 @@
   "finding_steps": [],
   "findings": [],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.76,
-  "seconds": 8.33
+  "seconds_analysis": 3.07,
+  "seconds": 7.93
  },
  {
   "scenario": "X1_product_name_shorter",
   "category": "control",
   "truth": false,
+  "p_version": 2,
   "P_detected": false,
   "changes": [
    {
@@ -84,13 +88,13 @@
   "new_migrations": [
    "orders/migrations/0002_alter_product_name.py"
   ],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "56d61391993f8b05159c759bb16d9b0a966e82d710501201a80c8f721db055ad",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "9489b4530edbed85271e20c2ab66be658e53353f1cbd5702bb5f7b7c207ea73d",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 38,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "1f58c6cdf9ac018f63ac2fb1e0c9eb2010ab6b0a3e609862b2bf9a7cdb1b3051",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "dfd880d19d6080e4b317c069a04b8bc5d9f54a40f4f828d80d277cafa3652c8e",
    "changed_leaves": [
     "artifact:orders/migrations/0002_alter_product_name.py",
     "artifact:orders/models.py",
@@ -107,8 +111,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.31,
-   "ms_verify": 0.32
+   "ms_sign": 0.26,
+   "ms_verify": 0.28
   },
   "inputs_generated": 1,
   "why": [
@@ -118,13 +122,14 @@
   "finding_steps": [],
   "findings": [],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.75,
-  "seconds": 8.0
+  "seconds_analysis": 2.89,
+  "seconds": 7.9
  },
  {
   "scenario": "X2_order_gift_wrap",
   "category": "control",
   "truth": false,
+  "p_version": 2,
   "P_detected": false,
   "changes": [
    {
@@ -136,6 +141,8 @@
      "column": "gift_wrap",
      "db_default": true,
      "max_length": null,
+     "max_value": null,
+     "min_value": null,
      "null": false,
      "python_default": true,
      "regex": [],
@@ -149,13 +156,13 @@
   "new_migrations": [
    "orders/migrations/0002_order_gift_wrap.py"
   ],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "b1492dd214fac1d826c10f1695946e65c462d9f131ad8341f7140c63c8d0c5d1",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "3932c1b7e99bce1ee92af91d0da6914c62f1401f90d30bec98dd643951448c09",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 39,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "02ab849b3375557744f383dd0e33c2ebd17b0cf9feeee1970e25a92b85848942",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "80c2d485ea77cfba581c4dceed53dd615682a66d5f1b82d514174359b7eafb73",
    "changed_leaves": [
     "artifact:orders/migrations/0002_order_gift_wrap.py",
     "artifact:orders/models.py",
@@ -175,7 +182,7 @@
     "modified_signature_rejected": true
    },
    "ms_sign": 0.27,
-   "ms_verify": 0.28
+   "ms_verify": 0.29
   },
   "inputs_generated": 2,
   "why": [
@@ -186,13 +193,14 @@
   "finding_steps": [],
   "findings": [],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.92,
-  "seconds": 8.72
+  "seconds_analysis": 2.93,
+  "seconds": 8.01
  },
  {
   "scenario": "X3_category_removed",
   "category": "control",
   "truth": false,
+  "p_version": 2,
   "P_detected": false,
   "changes": [
    {
@@ -206,13 +214,13 @@
   "new_migrations": [
    "orders/migrations/0002_alter_product_category.py"
   ],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "27e89ba9eb84859efad3edb683cc7fa38e2c7d804b2e4baa919c6695104a228c",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "002fdb1de2c711d0cf675897ee8a9cfeb4b522afcbf7e1f484118e673dca7ac2",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 38,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "519391ec7761aa55e8e5019574089a73cad0f8c7f9e44a302bcdc6a023ac96ef",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "8189ffa431437e43a847f699c96635919c63760caba8c599a3dce676d7ce3082",
    "changed_leaves": [
     "artifact:orders/migrations/0002_alter_product_category.py",
     "artifact:orders/models.py",
@@ -229,8 +237,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.26,
-   "ms_verify": 0.28
+   "ms_sign": 0.27,
+   "ms_verify": 0.31
   },
   "inputs_generated": 1,
   "why": [
@@ -240,32 +248,45 @@
   "finding_steps": [],
   "findings": [],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.76,
-  "seconds": 8.04
+  "seconds_analysis": 2.94,
+  "seconds": 8.06
  },
  {
   "scenario": "E1_birth_year_range",
   "category": "value_range",
   "truth": true,
-  "P_detected": false,
-  "changes": [],
-  "change_types": [],
+  "p_version": 2,
+  "P_detected": true,
+  "changes": [
+   {
+    "field": "customer.birth_year",
+    "type": "value_range_numeric",
+    "side": "max",
+    "v1": 2010,
+    "v2": 2015
+   }
+  ],
+  "change_types": [
+   "value_range_numeric"
+  ],
   "new_migrations": [
    "orders/migrations/0002_alter_customer_birth_year.py"
   ],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "4e8b51040ee7c0aa8ea0a3c359d785d8f9e0a6786e312090acbbea0049972f7b",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "23b3d4ff733b7988e07c891a9dbce24bf7652ec74992c8566e056f9881d8a5e8",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 38,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "1a9d9f5b27fc7f07eebcfe5a174a5348bb144954f0f69d15feacf2049d54190e",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "9b0f3f4208aeaa9673189f252fc1972dace046c348ace4144a773206f7172872",
    "changed_leaves": [
     "artifact:orders/migrations/0002_alter_customer_birth_year.py",
-    "artifact:orders/models.py"
+    "artifact:orders/models.py",
+    "field:customer.birth_year"
    ],
    "removed_leaves": [],
    "proof_hashes": [
+    6,
     6,
     6
    ],
@@ -277,19 +298,40 @@
    "ms_sign": 0.27,
    "ms_verify": 0.29
   },
-  "inputs_generated": 0,
-  "why": [],
-  "first_detecting_input": null,
-  "finding_steps": [],
-  "findings": [],
+  "inputs_generated": 2,
+  "why": [
+   "customer.birth_year: 2011 outside V1 max 2010",
+   "customer.birth_year: V2 max limit 2015"
+  ],
+  "first_detecting_input": 1,
+  "finding_steps": [
+   "edit"
+  ],
+  "findings": [
+   {
+    "step": "edit",
+    "resource": "customer",
+    "order_id": 3,
+    "field": null,
+    "error": "HTTP 400 {\"errors\": {\"birth_year\": [\"Ensure this value is less than or equal to 2010.\"]}}"
+   },
+   {
+    "step": "edit",
+    "resource": "customer",
+    "order_id": 4,
+    "field": null,
+    "error": "HTTP 400 {\"errors\": {\"birth_year\": [\"Ensure this value is less than or equal to 2010.\"]}}"
+   }
+  ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.68,
-  "seconds": 7.82
+  "seconds_analysis": 3.13,
+  "seconds": 8.49
  },
  {
   "scenario": "E2_new_carrier",
   "category": "value_range",
   "truth": true,
+  "p_version": 2,
   "P_detected": true,
   "changes": [
    {
@@ -306,13 +348,13 @@
   "new_migrations": [
    "orders/migrations/0002_alter_shipment_carrier.py"
   ],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "2a830be0da84a8b13fd5975dc7060a0b27e447c0676f07c3219710b6bf55b9ce",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "6cf24584d1f797c835490c7704b122caddde72cf5c6bca3ec22538bb85f6c71d",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 38,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "73a0fd813070bb6cb75280c6afa315665a76226b51a6bf1e97bdc981af00a623",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "b4ca4b38dca32298f5b1e2cb021baebfe60b761ab1c3928f1b6472dabab6714a",
    "changed_leaves": [
     "artifact:orders/migrations/0002_alter_shipment_carrier.py",
     "artifact:orders/models.py",
@@ -329,8 +371,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.3,
-   "ms_verify": 0.32
+   "ms_sign": 0.27,
+   "ms_verify": 0.28
   },
   "inputs_generated": 1,
   "why": [
@@ -366,24 +408,25 @@
    }
   ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.7,
-  "seconds": 7.98
+  "seconds_analysis": 3.54,
+  "seconds": 8.68
  },
  {
   "scenario": "E3_price_with_vat",
   "category": "semantic",
   "truth": true,
+  "p_version": 2,
   "P_detected": false,
   "changes": [],
   "change_types": [],
   "new_migrations": [],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "ab38e48e42ba3f439927ff7f14f0c0e7ce1313d93ba9bf3ba467c441624ad181",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "48e6239eede85e9054b148a84cf8f3a2b96e963343e9b30da9d4e06037009726",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 37,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "17ab7be066412d6df9cf08fb5c71c83f5661cf7e18ae552100e7a0107937484b",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "3f6111731d0c8b7342dd16dfe684a8da8b3d603c884aab0ca844c921571e8a57",
    "changed_leaves": [
     "artifact:orders/services.py"
    ],
@@ -397,7 +440,7 @@
     "modified_signature_rejected": true
    },
    "ms_sign": 0.26,
-   "ms_verify": 0.28
+   "ms_verify": 0.36
   },
   "inputs_generated": 0,
   "why": [],
@@ -405,24 +448,25 @@
   "finding_steps": [],
   "findings": [],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.75,
-  "seconds": 8.21
+  "seconds_analysis": 2.88,
+  "seconds": 8.02
  },
  {
   "scenario": "E4_coupon_rule_relaxed",
   "category": "business_rule",
   "truth": true,
+  "p_version": 2,
   "P_detected": false,
   "changes": [],
   "change_types": [],
   "new_migrations": [],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "a35ec08b07344c886049b83bc08d257ab3ca8de9560384ce5d1872354ee4ef31",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "62f78990b9e7d3bc65b4b0b982a48246af01ebd5725d5903c6d4d5a3c5d8d5bd",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 37,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "09ce231cc13802c9d7a6faed5180d0b5c466265b490cc7e841293cdcafbfecfc",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "5ec0fcaecde402549fd2685ebe8040b7071123835642cc4d3123b5a4001b4c42",
    "changed_leaves": [
     "artifact:orders/services.py"
    ],
@@ -435,8 +479,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.29,
-   "ms_verify": 0.31
+   "ms_sign": 0.39,
+   "ms_verify": 0.41
   },
   "inputs_generated": 0,
   "why": [],
@@ -444,13 +488,14 @@
   "finding_steps": [],
   "findings": [],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.6,
-  "seconds": 7.69
+  "seconds_analysis": 3.47,
+  "seconds": 11.58
  },
  {
   "scenario": "E5_release_category_city",
   "category": "multi_change",
   "truth": true,
+  "p_version": 2,
   "P_detected": true,
   "changes": [
    {
@@ -474,13 +519,13 @@
   "new_migrations": [
    "orders/migrations/0002_alter_customer_city_alter_product_category.py"
   ],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "f2bb04dbb316884cf554b3974207e9bd1b9e8894ace5e88bfedd62c1286641ce",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "659be1264b0f54cd2bcb5bb22a65b88610dba56767f044ef8c801ceca5f6ea27",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 38,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "2251b2326325bd8656cdda2cc665fde21cf025ae62809a7b806b7144a20a3f93",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "671e1cb71139aea7b123bc0620f3d00e70c0c948236e7f53e8c71a498a8d32e0",
    "changed_leaves": [
     "artifact:orders/migrations/0002_alter_customer_city_alter_product_category.py",
     "artifact:orders/models.py",
@@ -499,7 +544,7 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.27,
+   "ms_sign": 0.25,
    "ms_verify": 0.28
   },
   "inputs_generated": 3,
@@ -545,13 +590,14 @@
    }
   ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.6,
-  "seconds": 7.75
+  "seconds_analysis": 3.03,
+  "seconds": 8.94
  },
  {
   "scenario": "E6_sku_longer_digits",
   "category": "format_requirement",
   "truth": true,
+  "p_version": 2,
   "P_detected": true,
   "changes": [
    {
@@ -571,13 +617,13 @@
   "new_migrations": [
    "orders/migrations/0002_alter_product_sku.py"
   ],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "bce06111ba922ffaa8a09af223feaef8e6d09898964f64cd1092e8aeadb85c88",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "6ac17ef94211c230e32e83116fea0d9d649f439af49ba58b011e2413d4badc67",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 38,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "b8d6fde964bc95a90d4376ff26eb9d6a9a3b302d1423c641c7b7edecbce6ae7b",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "32469bc9039efd235cf17bd11556468b3a1946b55b7ab3ed5e56dd8a17759f37",
    "changed_leaves": [
     "artifact:orders/migrations/0002_alter_product_sku.py",
     "artifact:orders/models.py",
@@ -594,8 +640,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.27,
-   "ms_verify": 0.28
+   "ms_sign": 0.31,
+   "ms_verify": 0.3
   },
   "inputs_generated": 1,
   "why": [
@@ -615,13 +661,14 @@
    }
   ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.94,
-  "seconds": 8.19
+  "seconds_analysis": 3.21,
+  "seconds": 8.71
  },
  {
   "scenario": "E7_tracking_nullable",
   "category": "null_absent",
   "truth": true,
+  "p_version": 2,
   "P_detected": true,
   "changes": [
    {
@@ -635,13 +682,13 @@
   "new_migrations": [
    "orders/migrations/0002_alter_shipment_tracking_code.py"
   ],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "9ed346cbabac386fadb16c668d8b2c92a5b96b60c5007f8dc6bb5d63bd001a4d",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "ce4bb875fda1aefbf046bf9ec311ec037af6e67b05a6b72284adf5c225be98c5",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 38,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "3c9b768fa47f8cbd2c5ff375d7b0f6dad0225763c2ba2795d25f76391241444e",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "eb4c880e3f94559155fd5dfa1296243bfe333f540cca6389e8c3e3ade51fc6da",
    "changed_leaves": [
     "artifact:orders/migrations/0002_alter_shipment_tracking_code.py",
     "artifact:orders/models.py",
@@ -660,8 +707,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.32,
-   "ms_verify": 0.35
+   "ms_sign": 0.3,
+   "ms_verify": 0.54
   },
   "inputs_generated": 2,
   "why": [
@@ -697,13 +744,14 @@
    }
   ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.71,
-  "seconds": 7.92
+  "seconds_analysis": 3.0,
+  "seconds": 8.14
  },
  {
   "scenario": "E8_split_full_name",
   "category": "schema_structure",
   "truth": true,
+  "p_version": 2,
   "P_detected": true,
   "changes": [
    {
@@ -715,6 +763,8 @@
      "column": "first_name",
      "db_default": false,
      "max_length": 50,
+     "max_value": null,
+     "min_value": null,
      "null": false,
      "python_default": true,
      "regex": [],
@@ -734,6 +784,8 @@
      "column": "last_name",
      "db_default": false,
      "max_length": 50,
+     "max_value": null,
+     "min_value": null,
      "null": false,
      "python_default": true,
      "regex": [],
@@ -748,13 +800,13 @@
   "new_migrations": [
    "orders/migrations/0002_remove_customer_full_name_customer_first_name_and_more.py"
   ],
-  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
-  "manifest_v2": "c0c544bfb7527395e518a02fb53560448a8e6163c5ce414604f6cec599917218",
+  "manifest_v1": "4291618c5742dca3365c35836c54ed259ab405cb081c9c96b1e3127daa430618",
+  "manifest_v2": "dc8f41963bb287983c8d31ca73ed75562b87fa657b33b46466a1a5a26a084845",
   "integrity": {
    "leaves_v1": 37,
    "leaves_v2": 39,
-   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
-   "root_v2": "e80d978f398e6c24bf82891486acda7dd8b7792421c6d6ad552d1561fec596f8",
+   "root_v1": "c78f9cafbab36f07041a858f5da1025f092e03f0f779b4228471ee40a57364bc",
+   "root_v2": "e509ad2d388bc0ee71160b510d0269c459b648031751559c05ebc7361acfe49f",
    "changed_leaves": [
     "artifact:orders/migrations/0002_remove_customer_full_name_customer_first_name_and_more.py",
     "artifact:orders/models.py",
@@ -777,8 +829,8 @@
     "modified_manifest_rejected": true,
     "modified_signature_rejected": true
    },
-   "ms_sign": 0.3,
-   "ms_verify": 0.34
+   "ms_sign": 0.29,
+   "ms_verify": 0.3
   },
   "inputs_generated": 3,
   "why": [
@@ -844,7 +896,7 @@
    }
   ],
   "rejected_by_v2": 0,
-  "seconds_analysis": 2.61,
-  "seconds": 7.79
+  "seconds_analysis": 2.95,
+  "seconds": 8.01
  }
 ]

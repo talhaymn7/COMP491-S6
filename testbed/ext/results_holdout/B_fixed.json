@@ -1,0 +1,173 @@
+[
+ {
+  "scenario": "H0_product_backorder_stock",
+  "category": "value_range",
+  "truth": true,
+  "B_detected": false,
+  "n_findings": 0,
+  "finding_steps": [],
+  "findings": [],
+  "orders_checked": 16,
+  "inputs_rejected_by_v2": 0,
+  "tests_executed": 16,
+  "timings": {
+   "v1_seed": 1.35,
+   "v2_upgrade_and_write": 1.22,
+   "v1_rollback_probe": 0.67
+  },
+  "seconds": 5.02
+ },
+ {
+  "scenario": "H1_shipment_estimated_delivery",
+  "category": "control",
+  "truth": false,
+  "B_detected": false,
+  "n_findings": 0,
+  "finding_steps": [],
+  "findings": [],
+  "orders_checked": 16,
+  "inputs_rejected_by_v2": 0,
+  "tests_executed": 16,
+  "timings": {
+   "v1_seed": 1.25,
+   "v2_upgrade_and_write": 1.22,
+   "v1_rollback_probe": 0.69
+  },
+  "seconds": 4.84
+ },
+ {
+  "scenario": "H2_customer_email_plus_subdomain",
+  "category": "format_requirement",
+  "truth": true,
+  "B_detected": false,
+  "n_findings": 0,
+  "finding_steps": [],
+  "findings": [],
+  "orders_checked": 16,
+  "inputs_rejected_by_v2": 0,
+  "tests_executed": 16,
+  "timings": {
+   "v1_seed": 1.26,
+   "v2_upgrade_and_write": 1.26,
+   "v1_rollback_probe": 0.72
+  },
+  "seconds": 4.95
+ },
+ {
+  "scenario": "H3_order_total_kurus",
+  "category": "semantic",
+  "truth": true,
+  "B_detected": true,
+  "n_findings": 2,
+  "finding_steps": [
+   "value"
+  ],
+  "findings": [
+   {
+    "step": "value",
+    "resource": "order",
+    "order_id": 3,
+    "field": "total_tl",
+    "error": "V1 shows 25000, logical value is 250"
+   },
+   {
+    "step": "value",
+    "resource": "order",
+    "order_id": 4,
+    "field": "total_tl",
+    "error": "V1 shows 120000, logical value is 1200"
+   }
+  ],
+  "orders_checked": 16,
+  "inputs_rejected_by_v2": 0,
+  "tests_executed": 16,
+  "timings": {
+   "v1_seed": 1.22,
+   "v2_upgrade_and_write": 1.21,
+   "v1_rollback_probe": 0.69
+  },
+  "seconds": 4.9
+ },
+ {
+  "scenario": "H4_shipment_branch_pickup",
+  "category": "null_absent",
+  "truth": true,
+  "B_detected": false,
+  "n_findings": 0,
+  "finding_steps": [],
+  "findings": [],
+  "orders_checked": 16,
+  "inputs_rejected_by_v2": 0,
+  "tests_executed": 16,
+  "timings": {
+   "v1_seed": 1.29,
+   "v2_upgrade_and_write": 1.22,
+   "v1_rollback_probe": 0.69
+  },
+  "seconds": 4.97
+ },
+ {
+  "scenario": "H5_customer_birth_year_floor",
+  "category": "control",
+  "truth": false,
+  "B_detected": false,
+  "n_findings": 0,
+  "finding_steps": [],
+  "findings": [],
+  "orders_checked": 16,
+  "inputs_rejected_by_v2": 0,
+  "tests_executed": 16,
+  "timings": {
+   "v1_seed": 1.24,
+   "v2_upgrade_and_write": 1.22,
+   "v1_rollback_probe": 0.63
+  },
+  "seconds": 4.87
+ },
+ {
+  "scenario": "H6_product_vat_rate",
+  "category": "schema_structure",
+  "truth": true,
+  "B_detected": true,
+  "n_findings": 1,
+  "finding_steps": [
+   "create"
+  ],
+  "findings": [
+   {
+    "step": "create",
+    "resource": "product",
+    "order_id": null,
+    "field": null,
+    "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+   }
+  ],
+  "orders_checked": 16,
+  "inputs_rejected_by_v2": 0,
+  "tests_executed": 16,
+  "timings": {
+   "v1_seed": 1.24,
+   "v2_upgrade_and_write": 1.2,
+   "v1_rollback_probe": 0.69
+  },
+  "seconds": 4.84
+ },
+ {
+  "scenario": "H7_order_campaign_release",
+  "category": "multi_change",
+  "truth": true,
+  "B_detected": false,
+  "n_findings": 0,
+  "finding_steps": [],
+  "findings": [],
+  "orders_checked": 16,
+  "inputs_rejected_by_v2": 0,
+  "tests_executed": 16,
+  "timings": {
+   "v1_seed": 1.23,
+   "v2_upgrade_and_write": 1.2,
+   "v1_rollback_probe": 0.66
+  },
+  "seconds": 4.76
+ }
+]

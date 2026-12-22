@@ -1,4 +1,4 @@
-# Measurement results (2026-11-17)
+# Measurement results (2026-12-22)
 
 Extended testbed: Django 5.2 app with 4 resources (order, customer, product, shipment), about 30 fields, PostgreSQL 16, 12 seeded V2 changes (8 rollback-incompatible, 4 safe controls).
 Ground truth confirmed for every scenario with a witness input (results/ground_truth.json).
@@ -51,30 +51,55 @@ R is counted as detected when the majority of seeds detect the problem.
 
 R summary: detected (majority) 5/8, false positive 0, mean per-seed detection rate on incompatible scenarios 64%, control scenario flagged in 0/40 seeds, total time 1097 s.
 
-## Method P: change-aware data generation (proposed)
+## Method P1: change-aware data generation, original rules (frozen before the extended testbed)
 
 Deterministic: one run per scenario. Inputs are generated only for the elements whose digest changed.
 
 | Scenario | Incompatible | Change types found | Inputs generated | First detecting input | Detected | Rejected by V2 | Analysis (s) | Total (s) |
 |---|---|---|---|---|---|---|---|---|
-| X0_product_barcode | no | code_change, structural_add_nullable | 5 | - | no | 0 | 2.7 | 8.0 |
-| X1_product_name_shorter | no | other_field_change | 1 | - | no | 0 | 2.6 | 8.0 |
-| X2_order_gift_wrap | no | code_change, structural_add_nullable | 5 | - | no | 0 | 2.7 | 8.1 |
-| X3_category_removed | no | other_field_change | 1 | - | no | 0 | 2.8 | 8.1 |
-| E1_birth_year_range | **yes** |  | 0 | - | no | 0 | 2.7 | 8.3 |
-| E2_new_carrier | **yes** | value_range_choices | 1 | 1 | **yes** | 0 | 3.5 | 9.8 |
-| E3_price_with_vat | **yes** | code_change | 4 | 3 | **yes** | 0 | 2.9 | 8.8 |
-| E4_coupon_rule_relaxed | **yes** | code_change | 4 | - | no | 0 | 3.1 | 9.3 |
-| E5_release_category_city | **yes** | value_range_choices, value_range_length | 3 | 1 | **yes** | 0 | 3.1 | 8.7 |
-| E6_sku_longer_digits | **yes** | format | 1 | 1 | **yes** | 0 | 3.1 | 8.6 |
-| E7_tracking_nullable | **yes** | code_change, null_absent | 6 | 1 | **yes** | 0 | 3.1 | 12.3 |
-| E8_split_full_name | **yes** | code_change, structural_add_not_null, structural_remove | 6 | 1 | **yes** | 0 | 4.4 | 10.6 |
+| X0_product_barcode | no | code_change, structural_add_nullable | 5 | - | no | 0 | 3.0 | 8.3 |
+| X1_product_name_shorter | no | other_field_change | 1 | - | no | 0 | 2.8 | 7.7 |
+| X2_order_gift_wrap | no | code_change, structural_add_nullable | 5 | - | no | 0 | 2.9 | 7.8 |
+| X3_category_removed | no | other_field_change | 1 | - | no | 0 | 3.0 | 7.8 |
+| E1_birth_year_range | **yes** |  | 0 | - | no | 0 | 2.9 | 7.7 |
+| E2_new_carrier | **yes** | value_range_choices | 1 | 1 | **yes** | 0 | 2.8 | 8.0 |
+| E3_price_with_vat | **yes** | code_change | 4 | 3 | **yes** | 0 | 2.8 | 7.8 |
+| E4_coupon_rule_relaxed | **yes** | code_change | 4 | - | no | 0 | 2.9 | 8.6 |
+| E5_release_category_city | **yes** | value_range_choices, value_range_length | 3 | 1 | **yes** | 0 | 3.0 | 8.3 |
+| E6_sku_longer_digits | **yes** | format | 1 | 1 | **yes** | 0 | 3.4 | 8.1 |
+| E7_tracking_nullable | **yes** | code_change, null_absent | 6 | 1 | **yes** | 0 | 3.0 | 7.8 |
+| E8_split_full_name | **yes** | code_change, structural_add_not_null, structural_remove | 6 | 1 | **yes** | 0 | 2.9 | 7.8 |
 
-P summary: detected 6/8, false positive 0, inputs written by V2 per scenario 0-6 (total 37), mean first detecting input (detected scenarios) 1.3, total time 109 s.
+P1 summary: detected 6/8, false positive 0, inputs written by V2 per scenario 0-6 (total 37), mean first detecting input (detected scenarios) 1.3, total time 96 s.
 
-Manifest integrity (Merkle tree, RFC 6962 hashing; Ed25519 signature): leaves per version 37-39, changed leaves per scenario 1-5, inclusion proof length 3-6 hashes, all proofs verified: True, modified manifest rejected 12/12, modified signature rejected 12/12, mean sign 0.32 ms and verify 0.33 ms per scenario (two manifests).
+Manifest integrity (Merkle tree, RFC 6962 hashing; Ed25519 signature): leaves per version 37-39, changed leaves per scenario 1-5, inclusion proof length 3-6 hashes, all proofs verified: True, modified manifest rejected 12/12, modified signature rejected 12/12, mean sign 0.31 ms and verify 0.33 ms per scenario (two manifests).
 
-Ablation (P without tracking service/view code, contract fields only): detected 5/8, missed: E1_birth_year_range, E3_price_with_vat, E4_coupon_rule_relaxed, false positive: none.
+Ablation (P1 without tracking service/view code, contract fields only): detected 5/8, missed: E1_birth_year_range, E3_price_with_vat, E4_coupon_rule_relaxed, false positive: none.
+
+## Method P2: change-aware data generation with numeric-range and code-rule rules
+
+Deterministic: one run per scenario. Inputs are generated only for the elements whose digest changed.
+
+| Scenario | Incompatible | Change types found | Inputs generated | First detecting input | Detected | Rejected by V2 | Analysis (s) | Total (s) |
+|---|---|---|---|---|---|---|---|---|
+| X0_product_barcode | no | code_change, structural_add_nullable | 5 | - | no | 0 | 2.8 | 7.8 |
+| X1_product_name_shorter | no | other_field_change | 1 | - | no | 0 | 3.0 | 7.8 |
+| X2_order_gift_wrap | no | code_change, structural_add_nullable | 5 | - | no | 0 | 3.3 | 8.4 |
+| X3_category_removed | no | other_field_change | 1 | - | no | 0 | 3.0 | 7.8 |
+| E1_birth_year_range | **yes** | value_range_numeric | 2 | 1 | **yes** | 0 | 2.8 | 7.5 |
+| E2_new_carrier | **yes** | value_range_choices | 1 | 1 | **yes** | 0 | 2.9 | 7.9 |
+| E3_price_with_vat | **yes** | code_change | 4 | 3 | **yes** | 0 | 3.0 | 8.0 |
+| E4_coupon_rule_relaxed | **yes** | code_change, code_rule_constant | 8 | 5 | **yes** | 1 | 2.8 | 8.7 |
+| E5_release_category_city | **yes** | value_range_choices, value_range_length | 3 | 1 | **yes** | 0 | 3.2 | 8.2 |
+| E6_sku_longer_digits | **yes** | format | 1 | 1 | **yes** | 0 | 3.2 | 8.1 |
+| E7_tracking_nullable | **yes** | code_change, null_absent | 6 | 1 | **yes** | 0 | 3.0 | 8.1 |
+| E8_split_full_name | **yes** | code_change, structural_add_not_null, structural_remove | 6 | 1 | **yes** | 0 | 2.9 | 7.8 |
+
+P2 summary: detected 8/8, false positive 0, inputs written by V2 per scenario 1-8 (total 43), mean first detecting input (detected scenarios) 1.8, total time 96 s.
+
+Manifest integrity (Merkle tree, RFC 6962 hashing; Ed25519 signature): leaves per version 37-39, changed leaves per scenario 1-5, inclusion proof length 3-6 hashes, all proofs verified: True, modified manifest rejected 12/12, modified signature rejected 12/12, mean sign 0.32 ms and verify 0.36 ms per scenario (two manifests).
+
+Ablation (P2 without tracking service/view code, contract fields only): detected 6/8, missed: E3_price_with_vat, E4_coupon_rule_relaxed, false positive: none.
 
 ## Method B': django-test-migrations (existing tool, used as designed)
 
@@ -108,6 +133,7 @@ Sanity check (witness input added to the V2 data, not a method result): detected
 | B' django-test-migrations | 1/8 | 0 | 8 | yes | 43 |
 | C = A + B | 4/8 | 1 | 8 | yes | 76 |
 | R random (20 inputs x 10 seeds) | 5/8 | 0 | 20 | no | 1097 |
-| P change-aware | 6/8 | 0 | 0-6 | yes | 109 |
+| P1 change-aware (original rules) | 6/8 | 0 | 0-6 | yes | 96 |
+| P2 change-aware | 8/8 | 0 | 1-8 | yes | 96 |
 
 Missed even by C: E1_birth_year_range, E2_new_carrier, E4_coupon_rule_relaxed, E6_sku_longer_digits

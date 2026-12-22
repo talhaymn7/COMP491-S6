@@ -1,0 +1,452 @@
+[
+ {
+  "scenario": "H0_product_backorder_stock",
+  "category": "value_range",
+  "truth": true,
+  "p_version": 1,
+  "P_detected": false,
+  "changes": [],
+  "change_types": [],
+  "new_migrations": [
+   "orders/migrations/0002_alter_product_stock.py"
+  ],
+  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
+  "manifest_v2": "3b30e78b9d0db6ccf02052750ae5afd4eba44b14b3ad645f2ad6d2070ca682a7",
+  "integrity": {
+   "leaves_v1": 37,
+   "leaves_v2": 38,
+   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
+   "root_v2": "38ffbe79177977c7bb867a9ca61a04577ba08a691d24c3af538f11df663ce58f",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_alter_product_stock.py",
+    "artifact:orders/models.py"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    6,
+    6
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.65,
+   "ms_verify": 0.4
+  },
+  "inputs_generated": 0,
+  "why": [],
+  "first_detecting_input": null,
+  "finding_steps": [],
+  "findings": [],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 2.85,
+  "seconds": 7.67
+ },
+ {
+  "scenario": "H1_shipment_estimated_delivery",
+  "category": "control",
+  "truth": false,
+  "p_version": 1,
+  "P_detected": false,
+  "changes": [
+   {
+    "field": "shipment.estimated_delivery",
+    "type": "structural_add_nullable",
+    "descriptor": {
+     "blank": true,
+     "choices": null,
+     "column": "estimated_delivery",
+     "db_default": false,
+     "max_length": null,
+     "null": true,
+     "python_default": false,
+     "regex": [],
+     "type": "DateField"
+    }
+   }
+  ],
+  "change_types": [
+   "structural_add_nullable"
+  ],
+  "new_migrations": [
+   "orders/migrations/0002_shipment_estimated_delivery.py"
+  ],
+  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
+  "manifest_v2": "174e693dc6bcddcacb761695f647fe3a5f2bca681fdbf3a9968e1bc94ccbbda7",
+  "integrity": {
+   "leaves_v1": 37,
+   "leaves_v2": 39,
+   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
+   "root_v2": "79b010ed0b264208561cf12d8b788b7b7db93bed7330bc38fc2429ab4ef0e8b8",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_shipment_estimated_delivery.py",
+    "artifact:orders/models.py",
+    "artifact:orders/services.py",
+    "field:shipment.estimated_delivery"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    6,
+    6,
+    6,
+    4
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.33,
+   "ms_verify": 0.33
+  },
+  "inputs_generated": 2,
+  "why": [
+   "shipment.estimated_delivery: new field with a value",
+   "shipment.estimated_delivery: new field absent"
+  ],
+  "first_detecting_input": null,
+  "finding_steps": [],
+  "findings": [],
+  "rejected_by_v2": 1,
+  "seconds_analysis": 2.72,
+  "seconds": 7.42
+ },
+ {
+  "scenario": "H2_customer_email_plus_subdomain",
+  "category": "format_requirement",
+  "truth": true,
+  "p_version": 1,
+  "P_detected": true,
+  "changes": [
+   {
+    "field": "customer.email",
+    "type": "format",
+    "v1": [
+     "^[a-z0-9.]+@[a-z0-9]+\\.(com|net|org|tr)$"
+    ],
+    "v2": [
+     "^[a-z0-9._+-]+@[a-z0-9-]+(\\.[a-z0-9-]+)*\\.(com|net|org|tr)$"
+    ]
+   }
+  ],
+  "change_types": [
+   "format"
+  ],
+  "new_migrations": [
+   "orders/migrations/0002_alter_customer_email.py"
+  ],
+  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
+  "manifest_v2": "3ba8e773a8c60632b28afa4debd7029ea1b7c6fe5002ff300ca500b9d327c044",
+  "integrity": {
+   "leaves_v1": 37,
+   "leaves_v2": 38,
+   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
+   "root_v2": "ddff36d2c154c87480c5ad12f4e21555a9509af9a49da706dbf9d6422f747856",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_alter_customer_email.py",
+    "artifact:orders/models.py",
+    "field:customer.email"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    6,
+    6,
+    6
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.25,
+   "ms_verify": 0.28
+  },
+  "inputs_generated": 1,
+  "why": [
+   "customer.email: V2 format '0@0.0.com' rejected by V1 format"
+  ],
+  "first_detecting_input": 1,
+  "finding_steps": [
+   "edit"
+  ],
+  "findings": [
+   {
+    "step": "edit",
+    "resource": "customer",
+    "order_id": 3,
+    "field": null,
+    "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+   }
+  ],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 3.39,
+  "seconds": 8.29
+ },
+ {
+  "scenario": "H3_order_total_kurus",
+  "category": "semantic",
+  "truth": true,
+  "p_version": 1,
+  "P_detected": false,
+  "changes": [],
+  "change_types": [],
+  "new_migrations": [
+   "orders/migrations/0002_alter_order_total_amount.py"
+  ],
+  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
+  "manifest_v2": "655d46b430c8329b21c65b3664d71331cbcebe7b49ce0b97ff01c5e872101004",
+  "integrity": {
+   "leaves_v1": 37,
+   "leaves_v2": 38,
+   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
+   "root_v2": "99141b490650a2fb418efe2219a54cfc5facf5759d16356caddd45181f86f33b",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_alter_order_total_amount.py",
+    "artifact:orders/models.py",
+    "artifact:orders/services.py"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    6,
+    6,
+    6
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.43,
+   "ms_verify": 0.72
+  },
+  "inputs_generated": 0,
+  "why": [],
+  "first_detecting_input": null,
+  "finding_steps": [],
+  "findings": [],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 2.92,
+  "seconds": 7.98
+ },
+ {
+  "scenario": "H4_shipment_branch_pickup",
+  "category": "null_absent",
+  "truth": true,
+  "p_version": 1,
+  "P_detected": false,
+  "changes": [
+   {
+    "field": "shipment.address",
+    "type": "other_field_change"
+   }
+  ],
+  "change_types": [
+   "other_field_change"
+  ],
+  "new_migrations": [
+   "orders/migrations/0002_alter_shipment_address.py"
+  ],
+  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
+  "manifest_v2": "5b01a4f92215fa9b048237e86e45b344cb024f2a1e6c170b029226a3cd8c35a1",
+  "integrity": {
+   "leaves_v1": 37,
+   "leaves_v2": 38,
+   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
+   "root_v2": "caca1af31ea8e49c889245e2c61fc876aada45fc7bbefae39a3dc73357ebe5b4",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_alter_shipment_address.py",
+    "artifact:orders/models.py",
+    "artifact:orders/services.py",
+    "field:shipment.address"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.27,
+   "ms_verify": 0.3
+  },
+  "inputs_generated": 1,
+  "why": [
+   "other_field_change (shipment.address): typical record with non-zero values"
+  ],
+  "first_detecting_input": null,
+  "finding_steps": [],
+  "findings": [],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 3.67,
+  "seconds": 9.27
+ },
+ {
+  "scenario": "H5_customer_birth_year_floor",
+  "category": "control",
+  "truth": false,
+  "p_version": 1,
+  "P_detected": false,
+  "changes": [],
+  "change_types": [],
+  "new_migrations": [
+   "orders/migrations/0002_alter_customer_birth_year_alter_customer_email.py"
+  ],
+  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
+  "manifest_v2": "be9a4bf7108f2c49a5fa38441eb1d7053855ab8164194d540fc2a2b6984bf299",
+  "integrity": {
+   "leaves_v1": 37,
+   "leaves_v2": 38,
+   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
+   "root_v2": "e71a169d4cc5a50b0b59800d372981806714c79c3683ff8a905b3e058d10bfca",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_alter_customer_birth_year_alter_customer_email.py",
+    "artifact:orders/models.py"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    6,
+    6
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.27,
+   "ms_verify": 0.31
+  },
+  "inputs_generated": 0,
+  "why": [],
+  "first_detecting_input": null,
+  "finding_steps": [],
+  "findings": [],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 2.78,
+  "seconds": 7.88
+ },
+ {
+  "scenario": "H6_product_vat_rate",
+  "category": "schema_structure",
+  "truth": true,
+  "p_version": 1,
+  "P_detected": true,
+  "changes": [
+   {
+    "field": "product.vat_rate",
+    "type": "structural_add_not_null",
+    "descriptor": {
+     "blank": false,
+     "choices": null,
+     "column": "vat_rate",
+     "db_default": false,
+     "max_length": null,
+     "null": false,
+     "python_default": true,
+     "regex": [],
+     "type": "IntegerField"
+    }
+   }
+  ],
+  "change_types": [
+   "structural_add_not_null"
+  ],
+  "new_migrations": [
+   "orders/migrations/0002_product_vat_rate.py"
+  ],
+  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
+  "manifest_v2": "b90972a8cab9b226a04da00824c45ecfb0e5fdcc64ad0eab20191d44fefecefb",
+  "integrity": {
+   "leaves_v1": 37,
+   "leaves_v2": 39,
+   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
+   "root_v2": "dbcb4c3e3d43e796c280270ed7b8a7ed632373d150e34d35e7294138f43fb915",
+   "changed_leaves": [
+    "artifact:orders/migrations/0002_product_vat_rate.py",
+    "artifact:orders/models.py",
+    "artifact:orders/services.py",
+    "field:product.vat_rate"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.62,
+   "ms_verify": 0.38
+  },
+  "inputs_generated": 2,
+  "why": [
+   "product.vat_rate: new field with a value",
+   "product.vat_rate: new field absent"
+  ],
+  "first_detecting_input": 1,
+  "finding_steps": [
+   "create"
+  ],
+  "findings": [
+   {
+    "step": "create",
+    "resource": "product",
+    "order_id": null,
+    "field": null,
+    "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+   }
+  ],
+  "rejected_by_v2": 1,
+  "seconds_analysis": 2.87,
+  "seconds": 7.8
+ },
+ {
+  "scenario": "H7_order_campaign_release",
+  "category": "multi_change",
+  "truth": true,
+  "p_version": 1,
+  "P_detected": false,
+  "changes": [],
+  "change_types": [],
+  "new_migrations": [],
+  "manifest_v1": "c78f1d03ff15b2ac74b695048cf0df81a3458a9901b3c209555609f453256ab0",
+  "manifest_v2": "a557b8d77665fda3cf25244a7f083cd9f9c386c07f04267ace66944ba1888a1c",
+  "integrity": {
+   "leaves_v1": 37,
+   "leaves_v2": 37,
+   "root_v1": "c31eab3145d95cfe3a80fe7c328e2a9d9f2806cf6822df2db620fa9fe6e0c6ba",
+   "root_v2": "d252e24412f6d2f93c03e674e927adcd2b24504b020b4ad5f15778cca03fbf92",
+   "changed_leaves": [
+    "artifact:orders/services.py"
+   ],
+   "removed_leaves": [],
+   "proof_hashes": [
+    6
+   ],
+   "proofs_verified": true,
+   "tamper": {
+    "modified_manifest_rejected": true,
+    "modified_signature_rejected": true
+   },
+   "ms_sign": 0.27,
+   "ms_verify": 0.28
+  },
+  "inputs_generated": 0,
+  "why": [],
+  "first_detecting_input": null,
+  "finding_steps": [],
+  "findings": [],
+  "rejected_by_v2": 0,
+  "seconds_analysis": 3.08,
+  "seconds": 7.83
+ }
+]

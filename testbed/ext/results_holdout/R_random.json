@@ -1,0 +1,1146 @@
+[
+ {
+  "scenario": "H0_product_backorder_stock",
+  "category": "value_range",
+  "truth": true,
+  "R_detection_rate": 0.5,
+  "R_detected": true,
+  "mean_first_detecting_input": 5.8,
+  "mean_rejected_by_v2": 1.9,
+  "budget": 20,
+  "seeds": 10,
+  "seconds": 10.01,
+  "runs": [
+   {
+    "seed": 1,
+    "detected": true,
+    "first_detecting_input": 6,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 7,
+    "seconds": 9.29,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "product",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"stock\": [\"Ensure this value is greater than or equal to 0.\"]}}"
+    }
+   },
+   {
+    "seed": 2,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.62,
+    "sample_finding": null
+   },
+   {
+    "seed": 3,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 10.07,
+    "sample_finding": null
+   },
+   {
+    "seed": 4,
+    "detected": true,
+    "first_detecting_input": 4,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 9.64,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "product",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"stock\": [\"Ensure this value is greater than or equal to 0.\"]}}"
+    }
+   },
+   {
+    "seed": 5,
+    "detected": true,
+    "first_detecting_input": 3,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 9.97,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "product",
+     "order_id": 4,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"stock\": [\"Ensure this value is greater than or equal to 0.\"]}}"
+    }
+   },
+   {
+    "seed": 6,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 4,
+    "seconds": 10.66,
+    "sample_finding": null
+   },
+   {
+    "seed": 7,
+    "detected": true,
+    "first_detecting_input": 11,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 10.16,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "product",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"stock\": [\"Ensure this value is greater than or equal to 0.\"]}}"
+    }
+   },
+   {
+    "seed": 8,
+    "detected": true,
+    "first_detecting_input": 5,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 2,
+    "seconds": 10.21,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "product",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"stock\": [\"Ensure this value is greater than or equal to 0.\"]}}"
+    }
+   },
+   {
+    "seed": 9,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.78,
+    "sample_finding": null
+   },
+   {
+    "seed": 10,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 0,
+    "seconds": 10.74,
+    "sample_finding": null
+   }
+  ]
+ },
+ {
+  "scenario": "H1_shipment_estimated_delivery",
+  "category": "control",
+  "truth": false,
+  "R_detection_rate": 0.0,
+  "R_detected": false,
+  "mean_first_detecting_input": null,
+  "mean_rejected_by_v2": 5.9,
+  "budget": 20,
+  "seeds": 10,
+  "seconds": 9.57,
+  "runs": [
+   {
+    "seed": 1,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 2,
+    "seconds": 10.24,
+    "sample_finding": null
+   },
+   {
+    "seed": 2,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 11,
+    "seconds": 9.4,
+    "sample_finding": null
+   },
+   {
+    "seed": 3,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 7,
+    "seconds": 9.03,
+    "sample_finding": null
+   },
+   {
+    "seed": 4,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 4,
+    "seconds": 9.47,
+    "sample_finding": null
+   },
+   {
+    "seed": 5,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 12,
+    "seconds": 9.82,
+    "sample_finding": null
+   },
+   {
+    "seed": 6,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 11,
+    "seconds": 9.22,
+    "sample_finding": null
+   },
+   {
+    "seed": 7,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 7,
+    "seconds": 9.37,
+    "sample_finding": null
+   },
+   {
+    "seed": 8,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 3,
+    "seconds": 9.93,
+    "sample_finding": null
+   },
+   {
+    "seed": 9,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.48,
+    "sample_finding": null
+   },
+   {
+    "seed": 10,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.77,
+    "sample_finding": null
+   }
+  ]
+ },
+ {
+  "scenario": "H2_customer_email_plus_subdomain",
+  "category": "format_requirement",
+  "truth": true,
+  "R_detection_rate": 1.0,
+  "R_detected": true,
+  "mean_first_detecting_input": 6.9,
+  "mean_rejected_by_v2": 2.1,
+  "budget": 20,
+  "seeds": 10,
+  "seconds": 9.11,
+  "runs": [
+   {
+    "seed": 1,
+    "detected": true,
+    "first_detecting_input": 4,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 3,
+    "seconds": 9.96,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "customer",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+    }
+   },
+   {
+    "seed": 2,
+    "detected": true,
+    "first_detecting_input": 9,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 8.96,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "customer",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+    }
+   },
+   {
+    "seed": 3,
+    "detected": true,
+    "first_detecting_input": 5,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 0,
+    "seconds": 9.0,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "customer",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+    }
+   },
+   {
+    "seed": 4,
+    "detected": true,
+    "first_detecting_input": 8,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 2,
+    "seconds": 9.13,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "customer",
+     "order_id": 4,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+    }
+   },
+   {
+    "seed": 5,
+    "detected": true,
+    "first_detecting_input": 7,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 2,
+    "seconds": 9.13,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "customer",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+    }
+   },
+   {
+    "seed": 6,
+    "detected": true,
+    "first_detecting_input": 4,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 9.08,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "customer",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+    }
+   },
+   {
+    "seed": 7,
+    "detected": true,
+    "first_detecting_input": 5,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 9,
+    "seconds": 8.98,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "customer",
+     "order_id": 4,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+    }
+   },
+   {
+    "seed": 8,
+    "detected": true,
+    "first_detecting_input": 6,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 8.96,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "customer",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+    }
+   },
+   {
+    "seed": 9,
+    "detected": true,
+    "first_detecting_input": 3,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 2,
+    "seconds": 8.96,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "customer",
+     "order_id": 4,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+    }
+   },
+   {
+    "seed": 10,
+    "detected": true,
+    "first_detecting_input": 18,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 0,
+    "seconds": 8.95,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "customer",
+     "order_id": 4,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"email\": [\"Gecersiz e-posta\"]}}"
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "H3_order_total_kurus",
+  "category": "semantic",
+  "truth": true,
+  "R_detection_rate": 0.6,
+  "R_detected": true,
+  "mean_first_detecting_input": 5.3,
+  "mean_rejected_by_v2": 2.1,
+  "budget": 20,
+  "seeds": 10,
+  "seconds": 9.48,
+  "runs": [
+   {
+    "seed": 1,
+    "detected": true,
+    "first_detecting_input": 5,
+    "finding_steps": [
+     "value"
+    ],
+    "rejected_by_v2": 8,
+    "seconds": 9.1,
+    "sample_finding": {
+     "step": "value",
+     "resource": "order",
+     "order_id": 4,
+     "field": "total_tl",
+     "error": "V1 shows 32100, logical value is 321"
+    }
+   },
+   {
+    "seed": 2,
+    "detected": true,
+    "first_detecting_input": 7,
+    "finding_steps": [
+     "value"
+    ],
+    "rejected_by_v2": 2,
+    "seconds": 9.22,
+    "sample_finding": {
+     "step": "value",
+     "resource": "order",
+     "order_id": 4,
+     "field": "total_tl",
+     "error": "V1 shows 212200, logical value is 2122"
+    }
+   },
+   {
+    "seed": 3,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.68,
+    "sample_finding": null
+   },
+   {
+    "seed": 4,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 8.98,
+    "sample_finding": null
+   },
+   {
+    "seed": 5,
+    "detected": true,
+    "first_detecting_input": 6,
+    "finding_steps": [
+     "value"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 8.89,
+    "sample_finding": {
+     "step": "value",
+     "resource": "order",
+     "order_id": 4,
+     "field": "total_tl",
+     "error": "V1 shows -1573700, logical value is -15737"
+    }
+   },
+   {
+    "seed": 6,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 4,
+    "seconds": 9.51,
+    "sample_finding": null
+   },
+   {
+    "seed": 7,
+    "detected": true,
+    "first_detecting_input": 4,
+    "finding_steps": [
+     "value"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 9.54,
+    "sample_finding": {
+     "step": "value",
+     "resource": "order",
+     "order_id": 4,
+     "field": "total_tl",
+     "error": "V1 shows 109000, logical value is 1090"
+    }
+   },
+   {
+    "seed": 8,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 2,
+    "seconds": 9.68,
+    "sample_finding": null
+   },
+   {
+    "seed": 9,
+    "detected": true,
+    "first_detecting_input": 4,
+    "finding_steps": [
+     "value"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 10.09,
+    "sample_finding": {
+     "step": "value",
+     "resource": "order",
+     "order_id": 4,
+     "field": "total_tl",
+     "error": "V1 shows -249837600, logical value is -2498376"
+    }
+   },
+   {
+    "seed": 10,
+    "detected": true,
+    "first_detecting_input": 6,
+    "finding_steps": [
+     "value"
+    ],
+    "rejected_by_v2": 0,
+    "seconds": 10.1,
+    "sample_finding": {
+     "step": "value",
+     "resource": "order",
+     "order_id": 4,
+     "field": "total_tl",
+     "error": "V1 shows 119700, logical value is 1197"
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "H4_shipment_branch_pickup",
+  "category": "null_absent",
+  "truth": true,
+  "R_detection_rate": 0.8,
+  "R_detected": true,
+  "mean_first_detecting_input": 5.8,
+  "mean_rejected_by_v2": 2.5,
+  "budget": 20,
+  "seeds": 10,
+  "seconds": 9.62,
+  "runs": [
+   {
+    "seed": 1,
+    "detected": true,
+    "first_detecting_input": 2,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 0,
+    "seconds": 9.29,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "shipment",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"address\": [\"This field cannot be blank.\"]}}"
+    }
+   },
+   {
+    "seed": 2,
+    "detected": true,
+    "first_detecting_input": 2,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 4,
+    "seconds": 9.29,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "shipment",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"address\": [\"This field cannot be blank.\"]}}"
+    }
+   },
+   {
+    "seed": 3,
+    "detected": true,
+    "first_detecting_input": 12,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 9.36,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "shipment",
+     "order_id": 7,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"address\": [\"This field cannot be blank.\"]}}"
+    }
+   },
+   {
+    "seed": 4,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 10.47,
+    "sample_finding": null
+   },
+   {
+    "seed": 5,
+    "detected": true,
+    "first_detecting_input": 5,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 9,
+    "seconds": 9.8,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "shipment",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"address\": [\"This field cannot be blank.\"]}}"
+    }
+   },
+   {
+    "seed": 6,
+    "detected": true,
+    "first_detecting_input": 2,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 8,
+    "seconds": 9.81,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "shipment",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"address\": [\"This field cannot be blank.\"]}}"
+    }
+   },
+   {
+    "seed": 7,
+    "detected": true,
+    "first_detecting_input": 7,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 0,
+    "seconds": 9.76,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "shipment",
+     "order_id": 5,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"address\": [\"This field cannot be blank.\"]}}"
+    }
+   },
+   {
+    "seed": 8,
+    "detected": true,
+    "first_detecting_input": 2,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 9.78,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "shipment",
+     "order_id": 3,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"address\": [\"This field cannot be blank.\"]}}"
+    }
+   },
+   {
+    "seed": 9,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.67,
+    "sample_finding": null
+   },
+   {
+    "seed": 10,
+    "detected": true,
+    "first_detecting_input": 14,
+    "finding_steps": [
+     "edit"
+    ],
+    "rejected_by_v2": 0,
+    "seconds": 8.98,
+    "sample_finding": {
+     "step": "edit",
+     "resource": "shipment",
+     "order_id": 8,
+     "field": null,
+     "error": "HTTP 400 {\"errors\": {\"address\": [\"This field cannot be blank.\"]}}"
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "H5_customer_birth_year_floor",
+  "category": "control",
+  "truth": false,
+  "R_detection_rate": 0.0,
+  "R_detected": false,
+  "mean_first_detecting_input": null,
+  "mean_rejected_by_v2": 1.9,
+  "budget": 20,
+  "seeds": 10,
+  "seconds": 8.79,
+  "runs": [
+   {
+    "seed": 1,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 7,
+    "seconds": 8.97,
+    "sample_finding": null
+   },
+   {
+    "seed": 2,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.1,
+    "sample_finding": null
+   },
+   {
+    "seed": 3,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 8.79,
+    "sample_finding": null
+   },
+   {
+    "seed": 4,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 8.61,
+    "sample_finding": null
+   },
+   {
+    "seed": 5,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 8.67,
+    "sample_finding": null
+   },
+   {
+    "seed": 6,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 4,
+    "seconds": 8.67,
+    "sample_finding": null
+   },
+   {
+    "seed": 7,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 8.79,
+    "sample_finding": null
+   },
+   {
+    "seed": 8,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 2,
+    "seconds": 8.85,
+    "sample_finding": null
+   },
+   {
+    "seed": 9,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 8.6,
+    "sample_finding": null
+   },
+   {
+    "seed": 10,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 0,
+    "seconds": 8.89,
+    "sample_finding": null
+   }
+  ]
+ },
+ {
+  "scenario": "H6_product_vat_rate",
+  "category": "schema_structure",
+  "truth": true,
+  "R_detection_rate": 1.0,
+  "R_detected": true,
+  "mean_first_detecting_input": 1,
+  "mean_rejected_by_v2": 3.6,
+  "budget": 20,
+  "seeds": 10,
+  "seconds": 9.05,
+  "runs": [
+   {
+    "seed": 1,
+    "detected": true,
+    "first_detecting_input": 1,
+    "finding_steps": [
+     "create"
+    ],
+    "rejected_by_v2": 7,
+    "seconds": 9.07,
+    "sample_finding": {
+     "step": "create",
+     "resource": "product",
+     "order_id": null,
+     "field": null,
+     "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+    }
+   },
+   {
+    "seed": 2,
+    "detected": true,
+    "first_detecting_input": 1,
+    "finding_steps": [
+     "create"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 9.41,
+    "sample_finding": {
+     "step": "create",
+     "resource": "product",
+     "order_id": null,
+     "field": null,
+     "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+    }
+   },
+   {
+    "seed": 3,
+    "detected": true,
+    "first_detecting_input": 1,
+    "finding_steps": [
+     "create"
+    ],
+    "rejected_by_v2": 8,
+    "seconds": 9.22,
+    "sample_finding": {
+     "step": "create",
+     "resource": "product",
+     "order_id": null,
+     "field": null,
+     "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+    }
+   },
+   {
+    "seed": 4,
+    "detected": true,
+    "first_detecting_input": 1,
+    "finding_steps": [
+     "create"
+    ],
+    "rejected_by_v2": 8,
+    "seconds": 8.6,
+    "sample_finding": {
+     "step": "create",
+     "resource": "product",
+     "order_id": null,
+     "field": null,
+     "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+    }
+   },
+   {
+    "seed": 5,
+    "detected": true,
+    "first_detecting_input": 1,
+    "finding_steps": [
+     "create"
+    ],
+    "rejected_by_v2": 0,
+    "seconds": 8.44,
+    "sample_finding": {
+     "step": "create",
+     "resource": "product",
+     "order_id": null,
+     "field": null,
+     "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+    }
+   },
+   {
+    "seed": 6,
+    "detected": true,
+    "first_detecting_input": 1,
+    "finding_steps": [
+     "create"
+    ],
+    "rejected_by_v2": 0,
+    "seconds": 8.46,
+    "sample_finding": {
+     "step": "create",
+     "resource": "product",
+     "order_id": null,
+     "field": null,
+     "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+    }
+   },
+   {
+    "seed": 7,
+    "detected": true,
+    "first_detecting_input": 1,
+    "finding_steps": [
+     "create"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 9.12,
+    "sample_finding": {
+     "step": "create",
+     "resource": "product",
+     "order_id": null,
+     "field": null,
+     "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+    }
+   },
+   {
+    "seed": 8,
+    "detected": true,
+    "first_detecting_input": 1,
+    "finding_steps": [
+     "create"
+    ],
+    "rejected_by_v2": 1,
+    "seconds": 8.98,
+    "sample_finding": {
+     "step": "create",
+     "resource": "product",
+     "order_id": null,
+     "field": null,
+     "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+    }
+   },
+   {
+    "seed": 9,
+    "detected": true,
+    "first_detecting_input": 1,
+    "finding_steps": [
+     "create"
+    ],
+    "rejected_by_v2": 10,
+    "seconds": 9.61,
+    "sample_finding": {
+     "step": "create",
+     "resource": "product",
+     "order_id": null,
+     "field": null,
+     "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+    }
+   },
+   {
+    "seed": 10,
+    "detected": true,
+    "first_detecting_input": 1,
+    "finding_steps": [
+     "create"
+    ],
+    "rejected_by_v2": 0,
+    "seconds": 9.62,
+    "sample_finding": {
+     "step": "create",
+     "resource": "product",
+     "order_id": null,
+     "field": null,
+     "error": "IntegrityError: null value in column \"vat_rate\" of relation \"orders_product\" violates not-null constraint"
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "H7_order_campaign_release",
+  "category": "multi_change",
+  "truth": true,
+  "R_detection_rate": 0.0,
+  "R_detected": false,
+  "mean_first_detecting_input": null,
+  "mean_rejected_by_v2": 1.9,
+  "budget": 20,
+  "seeds": 10,
+  "seconds": 9.41,
+  "runs": [
+   {
+    "seed": 1,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 7,
+    "seconds": 8.81,
+    "sample_finding": null
+   },
+   {
+    "seed": 2,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.03,
+    "sample_finding": null
+   },
+   {
+    "seed": 3,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.15,
+    "sample_finding": null
+   },
+   {
+    "seed": 4,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.69,
+    "sample_finding": null
+   },
+   {
+    "seed": 5,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.01,
+    "sample_finding": null
+   },
+   {
+    "seed": 6,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 4,
+    "seconds": 9.43,
+    "sample_finding": null
+   },
+   {
+    "seed": 7,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.86,
+    "sample_finding": null
+   },
+   {
+    "seed": 8,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 2,
+    "seconds": 10.87,
+    "sample_finding": null
+   },
+   {
+    "seed": 9,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 1,
+    "seconds": 9.32,
+    "sample_finding": null
+   },
+   {
+    "seed": 10,
+    "detected": false,
+    "first_detecting_input": null,
+    "finding_steps": [],
+    "rejected_by_v2": 0,
+    "seconds": 8.89,
+    "sample_finding": null
+   }
+  ]
+ }
+]

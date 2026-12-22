@@ -1,0 +1,82 @@
+[
+ {
+  "scenario": "H0_product_backorder_stock",
+  "category": "value_range",
+  "truth": true,
+  "Bdtm_detected": false,
+  "not_applicable": null,
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 3.44
+ },
+ {
+  "scenario": "H1_shipment_estimated_delivery",
+  "category": "control",
+  "truth": false,
+  "Bdtm_detected": false,
+  "not_applicable": null,
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 3.56
+ },
+ {
+  "scenario": "H2_customer_email_plus_subdomain",
+  "category": "format_requirement",
+  "truth": true,
+  "Bdtm_detected": false,
+  "not_applicable": null,
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 3.54
+ },
+ {
+  "scenario": "H3_order_total_kurus",
+  "category": "semantic",
+  "truth": true,
+  "Bdtm_detected": false,
+  "not_applicable": null,
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 3.44
+ },
+ {
+  "scenario": "H4_shipment_branch_pickup",
+  "category": "null_absent",
+  "truth": true,
+  "Bdtm_detected": false,
+  "not_applicable": null,
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 3.35
+ },
+ {
+  "scenario": "H5_customer_birth_year_floor",
+  "category": "control",
+  "truth": false,
+  "Bdtm_detected": false,
+  "not_applicable": null,
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 3.45
+ },
+ {
+  "scenario": "H6_product_vat_rate",
+  "category": "schema_structure",
+  "truth": true,
+  "Bdtm_detected": false,
+  "not_applicable": null,
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 3.32
+ },
+ {
+  "scenario": "H7_order_campaign_release",
+  "category": "multi_change",
+  "truth": true,
+  "Bdtm_detected": false,
+  "not_applicable": "no new migration",
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 1.67
+ }
+]

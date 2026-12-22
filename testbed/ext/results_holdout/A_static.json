@@ -1,0 +1,192 @@
+[
+ {
+  "scenario": "H0_product_backorder_stock",
+  "category": "value_range",
+  "truth": true,
+  "new_migration": "0002_alter_product_stock",
+  "django_linter_detected": false,
+  "squawk_detected": false,
+  "squawk_any_rule": false,
+  "django_linter": {
+   "errors": [],
+   "warnings": [],
+   "reasons": [],
+   "raw": "(orders, 0001_initial)... OK\n(orders, 0002_alter_product_stock)... OK\n*** Summary ***\nValid migrations: 2/2\nErroneous migrations: 0/2\nMigrations with warnings: 0/2\nIgnored migrations: 0/2\n"
+  },
+  "squawk": {
+   "sql": "BEGIN;\n--\n-- Alter field stock on product\n--\n-- (no-op)\nCOMMIT;",
+   "rules": [],
+   "compat_rules": []
+  },
+  "seconds": 1.46,
+  "A_detected": false
+ },
+ {
+  "scenario": "H1_shipment_estimated_delivery",
+  "category": "control",
+  "truth": false,
+  "new_migration": "0002_shipment_estimated_delivery",
+  "django_linter_detected": false,
+  "squawk_detected": false,
+  "squawk_any_rule": false,
+  "django_linter": {
+   "errors": [],
+   "warnings": [],
+   "reasons": [],
+   "raw": "(orders, 0001_initial)... OK\n(orders, 0002_shipment_estimated_delivery)... OK\n*** Summary ***\nValid migrations: 2/2\nErroneous migrations: 0/2\nMigrations with warnings: 0/2\nIgnored migrations: 0/2\n"
+  },
+  "squawk": {
+   "sql": "BEGIN;\n--\n-- Add field estimated_delivery to shipment\n--\nALTER TABLE \"orders_shipment\" ADD COLUMN \"estimated_delivery\" date NULL;\nCOMMIT;",
+   "rules": [],
+   "compat_rules": []
+  },
+  "seconds": 1.24,
+  "A_detected": false
+ },
+ {
+  "scenario": "H2_customer_email_plus_subdomain",
+  "category": "format_requirement",
+  "truth": true,
+  "new_migration": "0002_alter_customer_email",
+  "django_linter_detected": false,
+  "squawk_detected": false,
+  "squawk_any_rule": false,
+  "django_linter": {
+   "errors": [],
+   "warnings": [],
+   "reasons": [],
+   "raw": "(orders, 0001_initial)... OK\n(orders, 0002_alter_customer_email)... OK\n*** Summary ***\nValid migrations: 2/2\nErroneous migrations: 0/2\nMigrations with warnings: 0/2\nIgnored migrations: 0/2\n"
+  },
+  "squawk": {
+   "sql": "BEGIN;\n--\n-- Alter field email on customer\n--\n-- (no-op)\nCOMMIT;",
+   "rules": [],
+   "compat_rules": []
+  },
+  "seconds": 1.21,
+  "A_detected": false
+ },
+ {
+  "scenario": "H3_order_total_kurus",
+  "category": "semantic",
+  "truth": true,
+  "new_migration": "0002_alter_order_total_amount",
+  "django_linter_detected": false,
+  "squawk_detected": false,
+  "squawk_any_rule": false,
+  "django_linter": {
+   "errors": [],
+   "warnings": [],
+   "reasons": [],
+   "raw": "(orders, 0001_initial)... OK\n(orders, 0002_alter_order_total_amount)... OK\n*** Summary ***\nValid migrations: 2/2\nErroneous migrations: 0/2\nMigrations with warnings: 0/2\nIgnored migrations: 0/2\n"
+  },
+  "squawk": {
+   "sql": "BEGIN;\n--\n-- Alter field total_amount on order\n--\n-- (no-op)\nCOMMIT;",
+   "rules": [],
+   "compat_rules": []
+  },
+  "seconds": 1.24,
+  "A_detected": false
+ },
+ {
+  "scenario": "H4_shipment_branch_pickup",
+  "category": "null_absent",
+  "truth": true,
+  "new_migration": "0002_alter_shipment_address",
+  "django_linter_detected": false,
+  "squawk_detected": false,
+  "squawk_any_rule": false,
+  "django_linter": {
+   "errors": [],
+   "warnings": [],
+   "reasons": [],
+   "raw": "(orders, 0001_initial)... OK\n(orders, 0002_alter_shipment_address)... OK\n*** Summary ***\nValid migrations: 2/2\nErroneous migrations: 0/2\nMigrations with warnings: 0/2\nIgnored migrations: 0/2\n"
+  },
+  "squawk": {
+   "sql": "BEGIN;\n--\n-- Alter field address on shipment\n--\n-- (no-op)\nCOMMIT;",
+   "rules": [],
+   "compat_rules": []
+  },
+  "seconds": 1.2,
+  "A_detected": false
+ },
+ {
+  "scenario": "H5_customer_birth_year_floor",
+  "category": "control",
+  "truth": false,
+  "new_migration": "0002_alter_customer_birth_year_alter_customer_email",
+  "django_linter_detected": false,
+  "squawk_detected": false,
+  "squawk_any_rule": true,
+  "django_linter": {
+   "errors": [],
+   "warnings": [
+    "(orders, 0002_alter_customer_birth_year_alter_customer_email)... WARNING"
+   ],
+   "reasons": [
+    "CREATE INDEX locks table"
+   ],
+   "raw": "(orders, 0001_initial)... OK\n(orders, 0002_alter_customer_birth_year_alter_customer_email)... WARNING\n\tCREATE INDEX locks table\n*** Summary ***\nValid migrations: 1/2\nErroneous migrations: 0/2\nMigrations with warnings: 1/2\nIgnored migrations: 0/2\n"
+  },
+  "squawk": {
+   "sql": "BEGIN;\n--\n-- Alter field birth_year on customer\n--\n-- (no-op)\n--\n-- Alter field email on customer\n--\nCREATE INDEX \"orders_customer_email_b220de3f\" ON \"orders_customer\" (\"email\");\nCREATE INDEX \"orders_customer_email_b220de3f_like\" ON \"orders_customer\" (\"email\" varchar_pattern_ops);\nCOMMIT;",
+   "rules": [
+    "require-concurrent-index-creation"
+   ],
+   "compat_rules": []
+  },
+  "seconds": 1.24,
+  "A_detected": false
+ },
+ {
+  "scenario": "H6_product_vat_rate",
+  "category": "schema_structure",
+  "truth": true,
+  "new_migration": "0002_product_vat_rate",
+  "django_linter_detected": true,
+  "squawk_detected": false,
+  "squawk_any_rule": true,
+  "django_linter": {
+   "errors": [
+    "(orders, 0002_product_vat_rate)... ERR"
+   ],
+   "warnings": [],
+   "reasons": [
+    "NOT NULL constraint on columns"
+   ],
+   "raw": "(orders, 0001_initial)... OK\n(orders, 0002_product_vat_rate)... ERR\n\tNOT NULL constraint on columns\n*** Summary ***\nValid migrations: 1/2\nErroneous migrations: 1/2\nMigrations with warnings: 0/2\nIgnored migrations: 0/2\n"
+  },
+  "squawk": {
+   "sql": "BEGIN;\n--\n-- Add field vat_rate to product\n--\nALTER TABLE \"orders_product\" ADD COLUMN \"vat_rate\" integer DEFAULT 20 NOT NULL;\nALTER TABLE \"orders_product\" ALTER COLUMN \"vat_rate\" DROP DEFAULT;\nCOMMIT;",
+   "rules": [
+    "adding-field-with-default",
+    "prefer-big-int",
+    "prefer-bigint-over-int"
+   ],
+   "compat_rules": []
+  },
+  "seconds": 1.23,
+  "A_detected": true
+ },
+ {
+  "scenario": "H7_order_campaign_release",
+  "category": "multi_change",
+  "truth": true,
+  "new_migration": null,
+  "django_linter_detected": false,
+  "squawk_detected": false,
+  "squawk_any_rule": false,
+  "django_linter": {
+   "errors": [],
+   "warnings": [],
+   "reasons": [],
+   "raw": "no new migration"
+  },
+  "squawk": {
+   "sql": "",
+   "rules": [],
+   "compat_rules": []
+  },
+  "seconds": 0.01,
+  "A_detected": false
+ }
+]

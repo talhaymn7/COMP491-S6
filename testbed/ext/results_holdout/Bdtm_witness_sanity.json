@@ -1,0 +1,112 @@
+[
+ {
+  "scenario": "H0_product_backorder_stock",
+  "category": "value_range",
+  "truth": true,
+  "Bdtm_detected": true,
+  "not_applicable": null,
+  "finding_steps": [
+   "validation"
+  ],
+  "findings": [
+   {
+    "step": "validation",
+    "resource": "product",
+    "order_id": 5,
+    "field": null,
+    "error": "{'stock': ['Ensure this value is greater than or equal to 0.']}"
+   }
+  ],
+  "seconds": 3.48
+ },
+ {
+  "scenario": "H1_shipment_estimated_delivery",
+  "category": "control",
+  "truth": false,
+  "Bdtm_detected": false,
+  "not_applicable": null,
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 3.34
+ },
+ {
+  "scenario": "H2_customer_email_plus_subdomain",
+  "category": "format_requirement",
+  "truth": true,
+  "Bdtm_detected": true,
+  "not_applicable": null,
+  "finding_steps": [
+   "validation"
+  ],
+  "findings": [
+   {
+    "step": "validation",
+    "resource": "customer",
+    "order_id": 5,
+    "field": null,
+    "error": "{'email': ['Gecersiz e-posta']}"
+   }
+  ],
+  "seconds": 3.24
+ },
+ {
+  "scenario": "H3_order_total_kurus",
+  "category": "semantic",
+  "truth": true,
+  "Bdtm_detected": false,
+  "not_applicable": null,
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 3.53
+ },
+ {
+  "scenario": "H4_shipment_branch_pickup",
+  "category": "null_absent",
+  "truth": true,
+  "Bdtm_detected": true,
+  "not_applicable": null,
+  "finding_steps": [
+   "validation"
+  ],
+  "findings": [
+   {
+    "step": "validation",
+    "resource": "shipment",
+    "order_id": 5,
+    "field": null,
+    "error": "{'address': ['This field cannot be blank.']}"
+   }
+  ],
+  "seconds": 3.87
+ },
+ {
+  "scenario": "H5_customer_birth_year_floor",
+  "category": "control",
+  "truth": false,
+  "Bdtm_detected": false,
+  "not_applicable": null,
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 3.46
+ },
+ {
+  "scenario": "H6_product_vat_rate",
+  "category": "schema_structure",
+  "truth": true,
+  "Bdtm_detected": false,
+  "not_applicable": null,
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 3.45
+ },
+ {
+  "scenario": "H7_order_campaign_release",
+  "category": "multi_change",
+  "truth": true,
+  "Bdtm_detected": false,
+  "not_applicable": "no new migration",
+  "finding_steps": [],
+  "findings": [],
+  "seconds": 1.58
+ }
+]
