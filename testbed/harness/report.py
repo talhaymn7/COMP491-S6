@@ -85,29 +85,35 @@ def main():
                   f"control scenario flagged in {sum(round(r['R_rate'] * r['R_seeds']) for r in ctl)}"
                   f"/{sum(r['R_seeds'] for r in ctl)} seeds, total time {sum(r['R_s'] * r['R_seeds'] for r in rows):.0f} s."]
 
-    P = load("P_change_aware.json") if (RESULTS / "P_change_aware.json").exists() else {}
-    PN = load("P_change_aware_nocode.json") if (RESULTS / "P_change_aware_nocode.json").exists() else {}
-    if P:
-        lines += ["", "## Method P: change-aware data generation (proposed)", "",
+    P = {}
+    for ver, label in ((1, "P1: change-aware data generation, original rules (frozen before the extended testbed)"),
+                       (2, "P2: change-aware data generation with numeric-range and code-rule rules")):
+        name = f"P{ver}_change_aware.json"
+        if not (RESULTS / name).exists():
+            continue
+        PV = load(name)
+        P[ver] = PV
+        PN = load(f"P{ver}_change_aware_nocode.json") if (RESULTS / f"P{ver}_change_aware_nocode.json").exists() else {}
+        lines += ["", f"## Method {label}", "",
                   "Deterministic: one run per scenario. Inputs are generated only for the elements whose digest changed.", "",
                   "| Scenario | Incompatible | Change types found | Inputs generated | First detecting input | Detected | Rejected by V2 | Analysis (s) | Total (s) |",
                   "|---|---|---|---|---|---|---|---|---|"]
         for r in rows:
-            p = P[r["scenario"]]
-            r["P"] = p["P_detected"]
+            p = PV[r["scenario"]]
+            r[f"P{ver}"] = p["P_detected"]
             lines.append(f"| {r['scenario']} | {yn(r['truth'])} | {', '.join(p['change_types'])} | {p['inputs_generated']} | "
                          f"{p['first_detecting_input'] or '-'} | {yn(p['P_detected'])} | {p['rejected_by_v2']} | "
                          f"{p['seconds_analysis']:.1f} | {p['seconds']:.1f} |")
-        tp, fn, fp, pos = metrics(rows, "P")
-        inc = [P[r["scenario"]] for r in rows if r["truth"]]
-        lines += ["", f"P summary: detected {tp}/{pos}, false positive {fp}, "
-                  f"inputs written by V2 per scenario {min(p['inputs_generated'] for p in P.values())}-"
-                  f"{max(p['inputs_generated'] for p in P.values())} "
-                  f"(total {sum(p['inputs_generated'] for p in P.values())}), "
+        tp, fn, fp, pos = metrics(rows, f"P{ver}")
+        inc = [PV[r["scenario"]] for r in rows if r["truth"]]
+        lines += ["", f"P{ver} summary: detected {tp}/{pos}, false positive {fp}, "
+                  f"inputs written by V2 per scenario {min(p['inputs_generated'] for p in PV.values())}-"
+                  f"{max(p['inputs_generated'] for p in PV.values())} "
+                  f"(total {sum(p['inputs_generated'] for p in PV.values())}), "
                   f"mean first detecting input (detected scenarios) "
                   f"{sum(p['first_detecting_input'] for p in inc if p['P_detected']) / max(1, sum(1 for p in inc if p['P_detected'])):.1f}, "
-                  f"total time {sum(p['seconds'] for p in P.values()):.0f} s."]
-        I = [p["integrity"] for p in P.values() if p.get("integrity")]
+                  f"total time {sum(p['seconds'] for p in PV.values()):.0f} s."]
+        I = [p["integrity"] for p in PV.values() if p.get("integrity")]
         if I:
             n_t = len(I)
             lines += ["", "Manifest integrity (Merkle tree, RFC 6962 hashing; Ed25519 signature): "
@@ -121,12 +127,12 @@ def main():
                       f"mean sign {sum(i['ms_sign'] for i in I) / n_t:.2f} ms and verify {sum(i['ms_verify'] for i in I) / n_t:.2f} ms "
                       "per scenario (two manifests)."]
         if PN:
-            missed =[s for s, p in PN.items() if p["truth"] and not p["P_detected"]]
+            missed = [s for s, p in PN.items() if p["truth"] and not p["P_detected"]]
             fpn = [s for s, p in PN.items() if not p["truth"] and p["P_detected"]]
-            lines += ["", "Ablation (P without tracking service/view code, contract fields only): "
+            lines += ["", f"Ablation (P{ver} without tracking service/view code, contract fields only): "
                       f"detected {sum(1 for p in PN.values() if p['truth'] and p['P_detected'])}/{pos}, "
                       f"missed: {', '.join(missed) or 'none'}, false positive: {', '.join(fpn) or 'none'}."]
-
+    if P:
         BD = load("Bdtm_django_test_migrations.json") if (RESULTS / "Bdtm_django_test_migrations.json").exists() else {}
         if BD:
             lines += ["", "## Method B': django-test-migrations (existing tool, used as designed)", "",
@@ -159,9 +165,9 @@ def main():
             ("C", "C = A + B", str(len(FIXED_INPUTS)), "yes", tA + tB),
             ("R", f"R random ({r0['R_budget']} inputs x {r0['R_seeds']} seeds)", str(r0["R_budget"]), "no",
              sum(r["R_s"] * r["R_seeds"] for r in rows) if R else 0),
-            ("P", "P change-aware", f"{min(p['inputs_generated'] for p in P.values())}-"
-             f"{max(p['inputs_generated'] for p in P.values())}", "yes", sum(p["seconds"] for p in P.values())),
-        ]:
+        ] + [(f"P{v}", "P1 change-aware (original rules)" if v == 1 else "P2 change-aware",
+               f"{min(p['inputs_generated'] for p in P[v].values())}-{max(p['inputs_generated'] for p in P[v].values())}",
+               "yes", sum(p["seconds"] for p in P[v].values())) for v in sorted(P)]:
             if (key == "R" and not R) or (key == "BD" and not BD):
                 continue
             tp, fn, fp, pos = metrics(rows, key)

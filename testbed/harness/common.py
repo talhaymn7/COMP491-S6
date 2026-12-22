@@ -7,12 +7,12 @@ from pathlib import Path
 
 import psycopg
 
-from suite import APP_ROOT
+from suite import APP_ROOT, BUILD_NAME, RESULTS_NAME
 
 ROOT = Path(__file__).resolve().parent.parent
 V1_DIR = APP_ROOT / "app_v1"
-BUILD = APP_ROOT / "build"
-RESULTS = APP_ROOT / "results"
+BUILD = APP_ROOT / BUILD_NAME
+RESULTS = APP_ROOT / RESULTS_NAME
 PG = dict(host="db", port=5432, user="rbtest", password="rbtest")
 
 
